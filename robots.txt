@@ -1,0 +1,12 @@
+# robots.txt for Liv Active Health Care Management
+# https://livactiveadhc.com/
+ 
+User-agent: *
+Allow: /
+ 
+# Block crawling of any future admin or private folders if you add them
+# Disallow: /admin/
+# Disallow: /private/
+ 
+# Sitemap location
+Sitemap: https://livactiveadhc.com/sitemap.xml
