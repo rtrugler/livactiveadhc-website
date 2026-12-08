@@ -1,0 +1,213 @@
+# Pages CMS configuration for livactiveadhc.com
+# This file tells the editor (app.pagescms.org) which parts of the site staff
+# can edit and what the forms look like. Saving in the editor updates the JSON
+# files in /content; Netlify then rebuilds the site (scripts/build-content.js).
+
+media:
+  input: images
+  output: /images
+
+content:
+  - name: announcements
+    label: Announcements (Home page)
+    type: file
+    path: content/announcements.json
+    fields:
+      - name: announcements
+        label: Announcements
+        description: Shown near the top of the home page. Leave empty to hide the section.
+        type: object
+        list: true
+        fields:
+          - name: title
+            label: Title
+            type: string
+            required: true
+          - name: message
+            label: Message
+            type: text
+          - name: link_text
+            label: Button text (optional)
+            description: For example "Register now" or "Read the flyer"
+            type: string
+          - name: link_url
+            label: Button link (optional)
+            description: A full web address, starting with https://
+            type: string
+          - name: end_date
+            label: Stop showing after (optional)
+            description: The announcement disappears after this day. Leave empty to keep it up.
+            type: date
+            default: ""
+            options:
+              format: yyyy-MM-dd
+          - name: show
+            label: Show on website
+            type: boolean
+            default: true
+
+  - name: gallery
+    label: Event Gallery (Events page slideshow)
+    type: file
+    path: content/gallery.json
+    fields:
+      - name: slides
+        label: Slides
+        description: Photos in the slideshow at the top of the Events page, in order.
+        type: object
+        list: true
+        fields:
+          - name: image
+            label: Photo
+            type: image
+            required: true
+          - name: title
+            label: Title
+            type: string
+            required: true
+          - name: caption
+            label: Caption
+            type: string
+          - name: alt
+            label: Photo description (for screen readers)
+            description: Briefly describe what's in the photo, e.g. "Participants painting at the art table"
+            type: string
+
+  - name: featured-events
+    label: Featured Events (Events page)
+    type: file
+    path: content/featured-events.json
+    fields:
+      - name: events
+        label: Events
+        description: Event cards on the Events page. They're shown newest first by date.
+        type: object
+        list: true
+        fields:
+          - name: title
+            label: Event name
+            type: string
+            required: true
+          - name: date
+            label: Date
+            type: date
+            options:
+              format: yyyy-MM-dd
+          - name: badge
+            label: Label on the photo
+            description: For example "Special Event", "Holiday Celebration", "Community Visit"
+            type: string
+            default: Special Event
+          - name: cover_image
+            label: Main photo
+            type: image
+          - name: cover_alt
+            label: Main photo description (for screen readers)
+            type: string
+          - name: description
+            label: Description
+            type: text
+          - name: highlights
+            label: Highlights (up to 3)
+            type: object
+            list:
+              max: 3
+            fields:
+              - name: icon
+                label: Icon
+                type: select
+                default: star
+                options:
+                  values:
+                    - { value: star, label: Star }
+                    - { value: music, label: Music }
+                    - { value: utensils, label: Food }
+                    - { value: birthday-cake, label: Cake / Birthday }
+                    - { value: glass-cheers, label: Party / Cheers }
+                    - { value: palette, label: Arts & Crafts }
+                    - { value: camera, label: Camera / Photos }
+                    - { value: seedling, label: Plant / Garden }
+                    - { value: leaf, label: Leaf / Outdoors }
+                    - { value: sun, label: Sun / Summer }
+                    - { value: snowflake, label: Snowflake / Winter }
+                    - { value: tree, label: Tree / Holiday }
+                    - { value: gift, label: Gift }
+                    - { value: clover, label: Clover }
+                    - { value: flag-usa, label: American Flag }
+                    - { value: paw, label: Animals }
+                    - { value: heart, label: Heart }
+                    - { value: hands-helping, label: Helping Hands / Teamwork }
+                    - { value: users, label: Group / Community }
+                    - { value: puzzle-piece, label: Games / Puzzles }
+                    - { value: book-open, label: Reading / Learning }
+                    - { value: person-walking, label: Exercise / Walking }
+                    - { value: bus, label: Trip / Outing }
+              - name: text
+                label: Text
+                type: string
+          - name: photos
+            label: Photo gallery
+            description: Photos shown when visitors click "View Gallery". Leave empty to hide the button.
+            type: image
+            options:
+              multiple: true
+
+  - name: resources
+    label: Community Resources (Social Services page)
+    type: file
+    path: content/resources.json
+    fields:
+      - name: resources
+        label: Resources
+        description: Listed on the Social Services page, grouped by category. Leave empty to hide the section.
+        type: object
+        list: true
+        fields:
+          - name: name
+            label: Organization name
+            type: string
+            required: true
+          - name: category
+            label: Category
+            type: select
+            default: Senior Services
+            options:
+              values:
+                - Senior Services
+                - Caregiver Support
+                - Health & Medical
+                - Mental Health
+                - Food & Nutrition
+                - Housing
+                - Transportation
+                - Benefits & Insurance
+                - Legal & Financial
+                - Other Resources
+          - name: description
+            label: Description
+            type: text
+          - name: phone
+            label: Phone number
+            type: string
+          - name: website
+            label: Website
+            description: A full web address, starting with https://
+            type: string
+
+  - name: settings
+    label: Calendar & Newsletter Links
+    type: file
+    path: content/settings.json
+    fields:
+      - name: google_calendar_id
+        label: Google Calendar ID
+        description: From Google Calendar > Settings > your calendar > Integrate calendar. Leave empty to hide the calendar.
+        type: string
+      - name: newsletter_url
+        label: Newsletter PDF link
+        description: The Google Drive share link for the monthly newsletter.
+        type: string
+      - name: activity_calendar_url
+        label: Activity Calendar PDF link
+        description: The Google Drive share link for the monthly activity calendar.
+        type: string

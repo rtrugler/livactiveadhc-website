@@ -1,0 +1,223 @@
+/* =============================================
+   Styles for the sections edited in Pages CMS
+   (calendar, newsletter, announcements, community resources).
+   Loaded on events.html, index.html and social-services.html.
+============================================= */
+
+/* =============================================
+   Google Calendar embed (events.html)
+============================================= */
+.gcal-container {
+    padding: 1rem;
+}
+
+.gcal-embed {
+    display: block;
+    width: 100%;
+    height: 650px;
+    border: 0;
+    border-radius: var(--radius-md);
+}
+
+.gcal-agenda {
+    display: none;
+}
+
+@media (max-width: 768px) {
+    .gcal-month {
+        display: none;
+    }
+    .gcal-agenda {
+        display: block;
+        height: 500px;
+    }
+}
+
+/* =============================================
+   Newsletter & Activity Calendar (events.html)
+============================================= */
+.newsletter-section {
+    background-color: var(--white);
+    padding: 5rem 0;
+}
+
+.newsletter-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+    max-width: 900px;
+    margin: 2rem auto 0;
+}
+
+.newsletter-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 0.75rem;
+    padding: 2.5rem 2rem;
+    background-color: var(--light);
+    border-radius: var(--radius-lg);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    color: var(--dark);
+    text-decoration: none;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.newsletter-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12);
+}
+
+.newsletter-card h3 {
+    margin: 0;
+    color: var(--primary-dark);
+}
+
+.newsletter-card p {
+    margin: 0 0 0.5rem;
+}
+
+.newsletter-icon {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.6rem;
+    color: var(--primary);
+    background-color: rgba(var(--primary-rgb), 0.1);
+}
+
+@media (max-width: 768px) {
+    .newsletter-grid {
+        grid-template-columns: 1fr;
+        max-width: 500px;
+    }
+}
+
+/* =============================================
+   Announcements (index.html, from Pages CMS)
+============================================= */
+.announcements-section {
+    background-color: var(--white);
+    padding: 4rem 0;
+}
+
+.announcements-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+    max-width: 1000px;
+    margin: 2rem auto 0;
+}
+
+.announcement-card {
+    display: flex;
+    gap: 1.25rem;
+    align-items: flex-start;
+    padding: 1.75rem;
+    background-color: var(--light);
+    border-left: 4px solid var(--primary);
+    border-radius: var(--radius-lg);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+}
+
+.announcement-icon {
+    flex-shrink: 0;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    color: var(--primary);
+    background-color: rgba(var(--primary-rgb), 0.1);
+}
+
+.announcement-body h3 {
+    margin: 0 0 0.5rem;
+    color: var(--primary-dark);
+    font-size: 1.25rem;
+}
+
+.announcement-body p {
+    margin: 0 0 0.75rem;
+}
+
+.announcement-link {
+    font-weight: 600;
+    color: var(--primary);
+    text-decoration: none;
+}
+
+.announcement-link:hover {
+    color: var(--primary-dark);
+}
+
+/* =============================================
+   Community Resources (social-services.html, from Pages CMS)
+============================================= */
+.resources-section {
+    background-color: var(--light);
+    padding: 5rem 0;
+}
+
+.cr-group {
+    max-width: 1100px;
+    margin: 2.5rem auto 0;
+}
+
+.cr-group > h3 {
+    color: var(--primary-dark);
+    margin-bottom: 1rem;
+}
+
+.cr-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.25rem;
+}
+
+.cr-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 1.5rem;
+    background-color: var(--white);
+    border-radius: var(--radius-lg);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+}
+
+.cr-card h4 {
+    margin: 0;
+    font-size: 1.1rem;
+    color: var(--dark);
+}
+
+.cr-card p {
+    margin: 0;
+}
+
+.cr-detail {
+    display: block;
+    color: var(--primary);
+    font-weight: 500;
+    text-decoration: none;
+}
+
+.cr-detail:hover {
+    color: var(--primary-dark);
+}
+
+.cr-detail i {
+    width: 1.1rem;
+}
+
+/* Newsletter section with only one link */
+.newsletter-grid-single {
+    grid-template-columns: 1fr;
+    max-width: 450px;
+}
