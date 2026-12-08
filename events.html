@@ -435,106 +435,68 @@
                     </div>
                 </section>
         
-        <!-- Upcoming Events Section -->
+        <!-- Upcoming Events Section (Google Calendar) -->
+        <!--
+            TO CONNECT THE CALENDAR: replace YOUR_CALENDAR_ID in BOTH iframe links below
+            with the Liv Active Google Calendar ID (Google Calendar > Settings > the calendar >
+            "Integrate calendar" > Calendar ID, e.g. abc123@group.calendar.google.com).
+            The calendar must be set to "Make available to public".
+            Use the ID exactly as Google shows it, except change "@" to "%40".
+        -->
         <section class="upcoming-events-section" id="upcoming-events">
             <div class="container">
                 <div class="section-header">
                     <h2>Calendar of Upcoming Events</h2>
                     <p>Stay updated on all our scheduled activities and special events</p>
                 </div>
-                
-                <div class="calendar-container">
-                    <div class="calendar-nav">
-                        <h3 class="current-month">May 2025</h3>
-                        <div class="calendar-controls">
-                            <button class="calendar-nav-btn prev-month" aria-label="Previous month">
-                                <i class="fas fa-chevron-left"></i>
-                            </button>
-                            <button class="calendar-nav-btn next-month" aria-label="Next month">
-                                <i class="fas fa-chevron-right"></i>
-                            </button>
-                        </div>
-                    </div>
-                    
-                    <table class="calendar-table">
-                        <thead>
-                            <tr>
-                                <th>Sun</th>
-                                <th>Mon</th>
-                                <th>Tue</th>
-                                <th>Wed</th>
-                                <th>Thu</th>
-                                <th>Fri</th>
-                                <th>Sat</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td>1</td>
-                                <td>2</td>
-                                <td>3</td>
-                            </tr>
-                            <tr>
-                                <td>4</td>
-                                <td>5</td>
-                                <td>6</td>
-                                <td>7</td>
-                                <td>8</td>
-                                <td>9</td>
-                                <td>10</td>
-                            </tr>
-                            <tr>
-                                <td>11</td>
-                                <td>12</td>
-                                <td>13</td>
-                                <td>14</td>
-                                <td>15</td>
-                                <td>16</td>
-                                <td>17</td>
-                            </tr>
-                            <tr>
-                                <td>18</td>
-                                <td>19</td>
-                                <td>20</td>
-                                <td>21</td>
-                                <td>22</td>
-                                <td>23</td>
-                                <td>24</td>
-                            </tr>
-                            <tr>
-                                <td>25</td>
-                                <td>26</td>
-                                <td>27</td>
-                                <td>28</td>
-                                <td>29</td>
-                                <td>30</td>
-                                <td>31</td>
-                            </tr>
-                        </tbody>
-                    </table>
-                    
-                    <div class="calendar-legend">
-                        <div class="legend-item">
-                            <span class="legend-dot music-dot"></span>
-                            <span>Holiday Event</span>
-                        </div>
-                        <div class="legend-item">
-                            <span class="legend-dot arts-dot"></span>
-                            <span>Arts & Crafts</span>
-                        </div>
-                        <div class="legend-item">
-                            <span class="legend-dot garden-dot"></span>
-                            <span>Garden Club</span>
-                        </div>
-                    </div>
+
+                <div class="calendar-container gcal-container">
+                    <!-- Month view (tablets and computers) -->
+                    <iframe class="gcal-embed gcal-month"
+                        src="https://calendar.google.com/calendar/embed?src=YOUR_CALENDAR_ID&amp;ctz=America%2FNew_York&amp;mode=MONTH&amp;showTitle=0&amp;showPrint=0&amp;showCalendars=0&amp;showTz=0&amp;wkst=1"
+                        title="Liv Active calendar of upcoming events (month view)"
+                        loading="lazy"></iframe>
+                    <!-- List view (phones) -->
+                    <iframe class="gcal-embed gcal-agenda"
+                        src="https://calendar.google.com/calendar/embed?src=YOUR_CALENDAR_ID&amp;ctz=America%2FNew_York&amp;mode=AGENDA&amp;showTitle=0&amp;showPrint=0&amp;showCalendars=0&amp;showTz=0&amp;showTabs=0&amp;wkst=1"
+                        title="Liv Active calendar of upcoming events (list view)"
+                        loading="lazy"></iframe>
                 </div>
             </div>
         </section>
-        
+
+        <!-- Newsletter & Monthly Activity Calendar Section -->
+        <!--
+            TO UPDATE EACH MONTH: in Google Drive, right-click the PDF > File information >
+            Manage versions > Upload new version. The link below stays the same, so the
+            website never needs to be edited.
+            TO SET UP: replace NEWSLETTER_PDF_LINK and ACTIVITY_CALENDAR_PDF_LINK with each
+            PDF's Drive share link (Share > General access: "Anyone with the link" > Copy link).
+        -->
+        <section class="newsletter-section" id="newsletter">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Monthly Newsletter &amp; Activity Calendar</h2>
+                    <p>See what's happening at Liv Active this month</p>
+                </div>
+
+                <div class="newsletter-grid">
+                    <a class="newsletter-card" href="NEWSLETTER_PDF_LINK" target="_blank" rel="noopener">
+                        <span class="newsletter-icon"><i class="fas fa-newspaper" aria-hidden="true"></i></span>
+                        <h3>Monthly Newsletter</h3>
+                        <p>News, highlights and announcements from our center.</p>
+                        <span class="btn btn-primary">View Newsletter (PDF)</span>
+                    </a>
+                    <a class="newsletter-card" href="ACTIVITY_CALENDAR_PDF_LINK" target="_blank" rel="noopener">
+                        <span class="newsletter-icon"><i class="fas fa-calendar-check" aria-hidden="true"></i></span>
+                        <h3>Activity Calendar</h3>
+                        <p>Our full schedule of daily activities for the month.</p>
+                        <span class="btn btn-secondary">View Activity Calendar (PDF)</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
         <!-- Get Involved Section -->
         <section class="getting-started" id="getting-started">
             <div class="section-background"></div>
