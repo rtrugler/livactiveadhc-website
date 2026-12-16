@@ -46,6 +46,336 @@ content:
             type: boolean
             default: true
 
+  - name: contact
+    label: Contact Info, Hours & Referrals
+    type: file
+    path: content/contact.json
+    fields:
+      - name: phone
+        label: Main phone number
+        description: Updates the phone number everywhere on the website (header, footer, buttons, contact page).
+        type: string
+        required: true
+      - name: email
+        label: Main email address
+        description: Updates the email address everywhere on the website.
+        type: string
+        required: true
+      - name: street
+        label: Street address
+        type: string
+      - name: city
+        label: City
+        type: string
+      - name: state
+        label: State
+        type: string
+      - name: zip
+        label: ZIP code
+        type: string
+      - name: hours
+        label: Hours of operation
+        description: 'For example "Monday - Saturday: 7:00 AM - 4:00 PM"'
+        type: string
+      - name: hours_closed
+        label: Closed days
+        description: 'For example "Sunday: Closed"'
+        type: string
+      - name: referral_intro
+        label: Referrals - introduction
+        description: Shown in a "Make a Referral" box on the Contact page. Leave all referral fields empty to hide the box.
+        type: text
+      - name: referral_contact_name
+        label: Referrals - contact person (optional)
+        description: For example "Jane Smith, Intake Coordinator"
+        type: string
+      - name: referral_phone
+        label: Referrals - phone
+        type: string
+      - name: referral_fax
+        label: Referrals - fax
+        type: string
+      - name: referral_email
+        label: Referrals - email
+        type: string
+      - name: referral_steps
+        label: Referrals - steps (optional)
+        description: For example "Call or fax us the referral form", "We schedule an intake visit"
+        type: string
+        list: true
+
+  - name: team
+    label: Our Team (About page)
+    type: file
+    path: content/team.json
+    fields:
+      - name: intro
+        label: Introduction (optional)
+        type: string
+      - name: members
+        label: Team members
+        description: Shown on the About page in this order. Leave empty to hide the section.
+        type: object
+        list: true
+        fields:
+          - name: name
+            label: Name
+            type: string
+            required: true
+          - name: title
+            label: Job title
+            type: string
+          - name: photo
+            label: Photo
+            description: A square, head-and-shoulders photo works best. Without a photo, the person's initials are shown.
+            type: image
+          - name: bio
+            label: Short bio (optional)
+            type: text
+
+  - name: services
+    label: Program Services (Services page)
+    type: file
+    path: content/services.json
+    fields:
+      - name: heading
+        label: Section heading
+        type: string
+      - name: intro
+        label: Introduction
+        type: text
+      - name: services
+        label: Services
+        description: Each service is shown as a block with a photo, alternating sides.
+        type: object
+        list: true
+        fields:
+          - name: title
+            label: Service name
+            type: string
+            required: true
+          - name: icon
+            label: Icon
+            type: select
+            default: star
+            options:
+              values:
+                - { value: shuttle-van, label: Van / Transportation }
+                - { value: wheelchair, label: Wheelchair / Accessibility }
+                - { value: utensils, label: Meals }
+                - { value: apple-alt, label: Apple / Nutrition }
+                - { value: gamepad, label: Games / Recreation }
+                - { value: paint-brush, label: Painting / Arts }
+                - { value: walking, label: Walking / Exercise }
+                - { value: brain, label: Brain / Memory }
+                - { value: hands-helping, label: Helping Hands }
+                - { value: hand-holding-heart, label: Hand with Heart / Care }
+                - { value: user-friends, label: Friends / Social }
+                - { value: user-nurse, label: Nurse }
+                - { value: user-md, label: Doctor / Dietitian }
+                - { value: stethoscope, label: Stethoscope }
+                - { value: heartbeat, label: Heartbeat / Health }
+                - { value: pills, label: Medication }
+                - { value: clipboard-list, label: Clipboard / Planning }
+                - { value: shield-alt, label: Shield / Safety }
+                - { value: clock, label: Clock / Schedule }
+                - { value: star, label: Star }
+          - name: description
+            label: Description
+            description: Leave a blank line between paragraphs. Put **double asterisks** around words to make them bold.
+            type: text
+          - name: details
+            label: Highlights (up to 3)
+            type: object
+            list:
+              max: 3
+            fields:
+              - name: icon
+                label: Icon
+                type: select
+                default: star
+                options:
+                  values:
+                    - { value: shuttle-van, label: Van / Transportation }
+                    - { value: wheelchair, label: Wheelchair / Accessibility }
+                    - { value: utensils, label: Meals }
+                    - { value: apple-alt, label: Apple / Nutrition }
+                    - { value: gamepad, label: Games / Recreation }
+                    - { value: paint-brush, label: Painting / Arts }
+                    - { value: walking, label: Walking / Exercise }
+                    - { value: brain, label: Brain / Memory }
+                    - { value: hands-helping, label: Helping Hands }
+                    - { value: hand-holding-heart, label: Hand with Heart / Care }
+                    - { value: user-friends, label: Friends / Social }
+                    - { value: user-nurse, label: Nurse }
+                    - { value: user-md, label: Doctor / Dietitian }
+                    - { value: stethoscope, label: Stethoscope }
+                    - { value: heartbeat, label: Heartbeat / Health }
+                    - { value: pills, label: Medication }
+                    - { value: clipboard-list, label: Clipboard / Planning }
+                    - { value: shield-alt, label: Shield / Safety }
+                    - { value: clock, label: Clock / Schedule }
+                    - { value: star, label: Star }
+              - name: text
+                label: Text
+                type: string
+          - name: image
+            label: Photo
+            type: image
+          - name: image_alt
+            label: Photo description (for screen readers)
+            type: string
+          - name: link_text
+            label: Button text
+            description: For example "Learn More About Transportation"
+            type: string
+          - name: link_url
+            label: Button link
+            description: The page this service links to, e.g. transportation.html
+            type: string
+          - name: anchor
+            label: Page anchor (leave as is)
+            description: Used by links like services.html#transportation. Only change this if you know you need to.
+            type: string
+
+  - name: insurance
+    label: Insurance Plans & Providers (Care Benefits page)
+    type: file
+    path: content/insurance.json
+    fields:
+      - name: intro
+        label: Introduction (optional)
+        type: text
+      - name: plans
+        label: Accepted insurance plans
+        description: Leave both lists empty to hide the section.
+        type: object
+        list: true
+        fields:
+          - name: name
+            label: Plan name
+            type: string
+            required: true
+          - name: note
+            label: Note (optional)
+            description: For example "Prior authorization required"
+            type: string
+      - name: providers
+        label: Contracted providers
+        type: object
+        list: true
+        fields:
+          - name: name
+            label: Provider name
+            type: string
+            required: true
+          - name: type
+            label: Type (optional)
+            description: For example "Senior Care Options (SCO) plan" or "Aging Services Access Point"
+            type: string
+          - name: website
+            label: Website (optional)
+            type: string
+
+  - name: partners
+    label: Community Partners & Outreach (About page)
+    type: file
+    path: content/partners.json
+    fields:
+      - name: partners
+        label: Community partners
+        description: Leave both lists empty to hide the section.
+        type: object
+        list: true
+        fields:
+          - name: name
+            label: Organization name
+            type: string
+            required: true
+          - name: logo
+            label: Logo (optional)
+            type: image
+          - name: description
+            label: Short description
+            type: text
+          - name: website
+            label: Website (optional)
+            type: string
+      - name: initiatives
+        label: Outreach initiatives
+        description: Shown newest first by date.
+        type: object
+        list: true
+        fields:
+          - name: title
+            label: Title
+            type: string
+            required: true
+          - name: date
+            label: Date (optional)
+            type: date
+            default: ""
+            options:
+              format: yyyy-MM-dd
+          - name: description
+            label: Description
+            type: text
+          - name: photo
+            label: Photo (optional)
+            type: image
+          - name: photo_alt
+            label: Photo description (for screen readers)
+            type: string
+
+  - name: about
+    label: About Us & Facility (About page)
+    type: file
+    path: content/about.json
+    fields:
+      - name: about_heading
+        label: About section heading
+        type: string
+      - name: about_text
+        label: About text
+        description: Leave a blank line between paragraphs. Put **double asterisks** around words to make them bold.
+        type: text
+      - name: about_image
+        label: About photo
+        type: image
+      - name: about_image_alt
+        label: About photo description (for screen readers)
+        type: string
+      - name: about_button_text
+        label: Button text
+        type: string
+      - name: about_button_link
+        label: Button link
+        type: string
+      - name: facility_heading
+        label: Facility section heading
+        type: string
+      - name: facility_intro
+        label: Facility introduction
+        type: text
+      - name: facility_features
+        label: Facility features
+        type: object
+        list: true
+        fields:
+          - name: label
+            label: Label
+            description: For example "Comfort"
+            type: string
+          - name: text
+            label: Text
+            type: text
+      - name: facility_image
+        label: Facility photo
+        type: image
+      - name: facility_image_alt
+        label: Facility photo description (for screen readers)
+        type: string
+
   - name: gallery
     label: Event Gallery (Events page slideshow)
     type: file

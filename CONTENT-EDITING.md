@@ -11,10 +11,20 @@ Staff edit parts of the site at **app.pagescms.org** (Pages CMS). No code is inv
 | Featured Events | `content/featured-events.json` | `events.html` |
 | Community Resources | `content/resources.json` | `social-services.html` |
 | Google Calendar ID, newsletter and activity calendar links | `content/settings.json` | `events.html` |
+| Phone, email, address, hours, referral info | `content/contact.json` | Every page (header bar, footer, buttons, contact page, search-engine data) and the referral box on `contact.html` |
+| Our Team | `content/team.json` | `about.html` |
+| About Us text and Our Facility | `content/about.json` | `about.html` |
+| Community Partners & Outreach | `content/partners.json` | `about.html` |
+| Program Services | `content/services.json` | `services.html` |
+| Insurance plans & contracted providers | `content/insurance.json` | `carebenactive.html` |
 
 - `.pages.yml` defines the editor's forms. Uploaded photos go into `images/`.
 - `scripts/build-content.js` fills the pages from the data files. Netlify runs it on every deploy (`netlify.toml`). If it fails, Netlify keeps the current live site.
 - Styles for these sections are in `assets/css/cms.css`.
+
+## Contact details inside the page text
+
+The phone number, email, hours and address also appear inside normal page text. Those spots are tagged, for example `<span data-cms="phone">(508) 567-1130</span>` or `<a href="tel:..." data-cms-href="tel">`. The build fills them from `content/contact.json`. If you add the phone number somewhere new, tag it the same way so it stays up to date. The opening hours in the search-engine data (`openingHoursSpecification`) are not updated automatically.
 
 ## Rules for editing the HTML yourself
 

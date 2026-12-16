@@ -57,7 +57,7 @@
           "name": "What hours is Liv Active Health Care Management open?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "We are open Monday through Saturday from 7:00 AM to 4:00 PM."
+            "text": "Our hours are <span data-cms="hours">Monday - Saturday: 7:00 AM - 4:00 PM</span>."
           }
         },
         {
@@ -87,8 +87,8 @@
     <div class="top-bar">
         <div class="container">
             <div class="contact-info">
-                <a href="tel:5085671130" class="phone-link" aria-label="Call our office">
-                    <i class="fas fa-phone-alt" aria-hidden="true"></i> Call Us Today! (508) 567-1130
+                <a href="tel:5085671130" data-cms-href="tel" class="phone-link" aria-label="Call our office">
+                    <i class="fas fa-phone-alt" aria-hidden="true"></i> Call Us Today! <span data-cms="phone">(508) 567-1130</span>
                 </a>
             </div>
         </div>
@@ -255,7 +255,7 @@
                             <i class="fas fa-chevron-down" aria-hidden="true"></i>
                         </button>
                         <div class="faq-answer">
-                            <p>We are open Monday through Saturday from 7:00 AM to 4:00 PM.</p>
+                            <p>Our hours are <span data-cms="hours">Monday - Saturday: 7:00 AM - 4:00 PM</span>.</p>
                             <p>This schedule is designed to accommodate working caregivers and provide consistent, reliable care throughout the week.</p>
                         </div>
                     </div>
@@ -388,7 +388,7 @@
                         <div class="faq-answer">
                             <p>The enrollment process typically involves these steps:</p>
                             <ol>
-                                <li><strong>Initial Contact:</strong> Call us at (508) 567-1130 to discuss your needs and schedule a tour.</li>
+                                <li><strong>Initial Contact:</strong> Call us at <span data-cms="phone">(508) 567-1130</span> to discuss your needs and schedule a tour.</li>
                                 <li><strong>Tour and Assessment:</strong> Visit our facility to see our program in action and complete an initial assessment of your loved one's needs.</li>
                                 <li><strong>Medical Information:</strong> Provide medical history and physician information.</li>
                                 <li><strong>Paperwork Completion:</strong> Complete enrollment forms, including emergency contacts, medication lists, and consent forms.</li>
@@ -435,7 +435,7 @@
                                 <li>Ask questions specific to your needs</li>
                                 <li>Get a feel for the overall atmosphere and culture</li>
                             </ul>
-                            <p>Tours can be scheduled by calling (508) 567-1130 or using our <a href="contact.html">contact form</a>. We offer tours during regular business hours and can accommodate your schedule when possible.</p>
+                            <p>Tours can be scheduled by calling <span data-cms="phone">(508) 567-1130</span> or using our <a href="contact.html">contact form</a>. We offer tours during regular business hours and can accommodate your schedule when possible.</p>
                         </div>
                     </div>
                     
@@ -460,13 +460,13 @@
                             <i class="fas fa-phone-alt" aria-hidden="true"></i>
                             <h4>Call Us</h4>
                             <p>Speak directly with our team</p>
-                            <a href="tel:5085671130" class="btn btn-secondary">(508) 567-1130</a>
+                            <a href="tel:5085671130" data-cms-href="tel" class="btn btn-secondary"><span data-cms="phone">(508) 567-1130</span></a>
                         </div>
                         <div class="contact-option">
                             <i class="fas fa-envelope" aria-hidden="true"></i>
                             <h4>Email Us</h4>
                             <p>Send us your questions</p>
-                            <a href="mailto:Adhc@livactiveadhc.com" class="btn btn-secondary">Adhc@livactiveadhc.com</a>
+                            <a href="mailto:Adhc@livactiveadhc.com" data-cms-href="mailto" class="btn btn-secondary"><span data-cms="email">Adhc@livactiveadhc.com</span></a>
                         </div>
                         <div class="contact-option">
                             <i class="fas fa-comment" aria-hidden="true"></i>
@@ -542,25 +542,27 @@
                         <li><a href="contact.html">Contact Us</a></li>
                     </ul>
                 </div>
+                <!-- CMS:footer-contact:start -->
                 <div class="footer-contact">
                     <h3>Contact Us</h3>
                     <div class="contact-item">
-                        <i class="fas fa-map-marker-alt"></i> 
-                        <span>36 5th St. Fall River, MA 02721</span>
+                        <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
+                        <span>36 5th St, Fall River, MA 02721</span>
                     </div>
                     <div class="contact-item">
-                        <i class="fas fa-phone-alt"></i> 
+                        <i class="fas fa-phone-alt" aria-hidden="true"></i>
                         <a href="tel:5085671130">(508) 567-1130</a>
                     </div>
                     <div class="contact-item">
-                        <i class="fas fa-envelope"></i> 
+                        <i class="fas fa-envelope" aria-hidden="true"></i>
                         <a href="mailto:Adhc@livactiveadhc.com">Adhc@livactiveadhc.com</a>
                     </div>
                     <div class="contact-item">
-                        <i class="fas fa-clock"></i>
+                        <i class="fas fa-clock" aria-hidden="true"></i>
                         <span>Monday - Saturday: 7:00 AM - 4:00 PM</span>
                     </div>
                 </div>
+                <!-- CMS:footer-contact:end -->
             </div>
             <div class="footer-bottom">
                 <p>&copy; 2025 Liv Active Health Care Management, LLC. All Rights Reserved.</p>

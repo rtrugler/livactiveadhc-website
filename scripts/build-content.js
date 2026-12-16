@@ -385,6 +385,346 @@ function renderResources() {
 </section>`;
 }
 
+// ---------------------------------------------------------------- phase 2
+
+// Plain text -> paragraphs. A blank line starts a new paragraph,
+// **text** becomes bold.
+function paragraphs(text, cls) {
+    return String(text || '').split(/\r?\n\s*\r?\n/).map(p => p.trim()).filter(Boolean)
+        .map(p => `<p${cls ? ` class="${cls}"` : ''}>${esc(p).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/\r?\n/g, '<br>')}</p>`);
+}
+
+function renderAboutIntro(about) {
+    const image = img(about.about_image, 'About Us photo');
+    const link = String(about.about_button_link || '').trim();
+    return `
+<section class="about-section" id="about-content">
+    <div class="container">
+        <div class="about-grid">
+            ${image ? `<div class="about-image" style="max-width: 650px; height: auto;">
+                <img src="${esc(image)}" alt="${esc(about.about_image_alt)}" width="650" height="450" loading="lazy">
+            </div>` : ''}
+            <div class="about-content">
+                <div class="section-header">
+                    <h2>${esc(about.about_heading || 'About Us')}</h2>
+                </div>
+                ${paragraphs(about.about_text).join('\n                ')}
+                ${about.about_button_text && link ? `<a href="${esc(link)}" class="btn btn-secondary">${esc(about.about_button_text)}</a>` : ''}
+            </div>
+        </div>
+    </div>
+</section>`;
+}
+
+function renderAboutFacility(about) {
+    const image = img(about.facility_image, 'Facility photo');
+    const feats = list(about.facility_features).filter(f => f && (f.label || f.text));
+    return `
+<section class="facility-section" id="facility">
+    <div class="container">
+        <div class="facility-grid">
+            ${image ? `<div class="facility-image">
+                <img src="${esc(image)}" alt="${esc(about.facility_image_alt)}" class="rounded-image" width="600" height="400" loading="lazy">
+            </div>` : ''}
+            <div class="facility-content">
+                <h2>${esc(about.facility_heading || 'Our Facility')}</h2>
+                ${paragraphs(about.facility_intro, 'facility-intro').join('\n                ')}
+                ${feats.length ? `<ul class="facility-features">${feats.map(f => `
+                    <li>
+                        <i class="fas fa-check-circle" aria-hidden="true"></i>
+                        <div class="feature-text">
+                            ${f.label ? `<strong>${esc(f.label)}:</strong> ` : ''}${esc(f.text)}
+                        </div>
+                    </li>`).join('')}
+                </ul>` : ''}
+            </div>
+        </div>
+    </div>
+</section>`;
+}
+
+function renderTeam() {
+    const data = readJSON('team.json');
+    const members = list(data.members).filter(m => m && m.name);
+    if (members.length === 0) return '';
+
+    const cards = members.map((m, i) => {
+        const photo = img(m.photo, `team photo for ${m.name}`);
+        const initials = String(m.name).split(/\s+/).map(w => w[0] || '').join('').slice(0, 2).toUpperCase();
+        return `
+    <div class="team-card">
+        <div class="team-photo">
+            ${photo ? `<img src="${esc(photo)}" alt="${esc(m.name)}${m.title ? ', ' + esc(m.title) : ''}" loading="lazy">`
+                    : `<span class="team-initials" aria-hidden="true">${esc(initials)}</span>`}
+        </div>
+        <h3>${esc(m.name)}</h3>
+        ${m.title ? `<p class="team-title">${esc(m.title)}</p>` : ''}
+        ${m.bio ? `<p class="team-bio">${esc(m.bio)}</p>` : ''}
+    </div>`;
+    }).join('\n');
+
+    return `
+<section class="team-section" id="team" aria-labelledby="team-heading">
+    <div class="container">
+        <div class="section-header">
+            <h2 id="team-heading">Meet Our Team</h2>
+            ${data.intro ? `<p>${esc(data.intro)}</p>` : '<p>The caring professionals behind Liv Active</p>'}
+        </div>
+        <div class="team-grid">${indent(cards, 4)}
+        </div>
+    </div>
+</section>`;
+}
+
+function renderPartners() {
+    const data = readJSON('partners.json');
+    const partners = list(data.partners).filter(p => p && p.name);
+    const initiatives = list(data.initiatives).filter(x => x && x.title)
+        .slice().sort((a, b) => isoDay(b.date).localeCompare(isoDay(a.date)));
+    if (partners.length === 0 && initiatives.length === 0) return '';
+
+    const partnerHtml = partners.length ? `
+<h3 class="cms-subheading">Our Community Partners</h3>
+<div class="partner-grid">${partners.map(p => {
+        const logo = img(p.logo, `logo for ${p.name}`);
+        const site = safeUrl(p.website);
+        const inner = `
+        ${logo ? `<img src="${esc(logo)}" alt="${esc(p.name)} logo" class="partner-logo" loading="lazy">` : ''}
+        <h4>${esc(p.name)}</h4>
+        ${p.description ? `<p>${esc(p.description)}</p>` : ''}`;
+        return site
+            ? `
+    <a class="partner-card" href="${esc(site)}" target="_blank" rel="noopener">${inner}
+    </a>`
+            : `
+    <div class="partner-card">${inner}
+    </div>`;
+    }).join('')}
+</div>` : '';
+
+    const initHtml = initiatives.length ? `
+<h3 class="cms-subheading">Outreach Initiatives</h3>
+<div class="outreach-grid">${initiatives.map(x => {
+        const photo = img(x.photo, `photo for "${x.title}"`);
+        return `
+    <div class="outreach-card">
+        ${photo ? `<img src="${esc(photo)}" alt="${esc(x.photo_alt || x.title)}" class="outreach-photo" loading="lazy">` : ''}
+        <div class="outreach-body">
+            ${x.date ? `<span class="outreach-date"><i class="fas fa-calendar-alt" aria-hidden="true"></i> ${esc(prettyDate(x.date))}</span>` : ''}
+            <h4>${esc(x.title)}</h4>
+            ${paragraphs(x.description).join('\n            ')}
+        </div>
+    </div>`;
+    }).join('')}
+</div>` : '';
+
+    return `
+<section class="partners-section" id="community-partners" aria-labelledby="partners-heading">
+    <div class="container">
+        <div class="section-header">
+            <h2 id="partners-heading">Community Partners &amp; Outreach</h2>
+            <p>Working together to support our participants and the Fall River community</p>
+        </div>${indent(partnerHtml + initHtml, 8)}
+    </div>
+</section>`;
+}
+
+function renderServices() {
+    const data = readJSON('services.json');
+    const items = list(data.services).filter(s => s && s.title);
+    if (items.length === 0) return '';
+
+    const blocks = items.map((s, i) => {
+        const image = img(s.image, `"${s.title}" photo`);
+        const details = list(s.details).filter(d => d && d.text).slice(0, 3);
+        const link = String(s.link_url || '').trim();
+        const anchor = String(s.anchor || '').trim() || slug(s.title, i).replace(/-\d+$/, '');
+        return `
+<div class="service-feature${i % 2 ? ' reverse' : ''}" id="${esc(anchor)}">
+    <div class="service-content">
+        <div class="service-icon-wrapper">
+            <i class="fas fa-${esc(s.icon || 'star')}" aria-hidden="true"></i>
+        </div>
+        <div class="service-text-container">
+            <h3>${esc(s.title)}</h3>
+            ${paragraphs(s.description).join('\n            ')}
+            ${details.length ? `<div class="service-details">${details.map(d => `
+                <div class="service-detail">
+                    <i class="fas fa-${esc(d.icon || 'check')}" aria-hidden="true"></i>
+                    <span>${esc(d.text)}</span>
+                </div>`).join('')}
+            </div>` : ''}
+            ${link ? `<a href="${esc(link)}" class="service-feature-link">
+                ${esc(s.link_text || 'Learn More')} <i class="fas fa-arrow-right"></i>
+            </a>` : ''}
+        </div>
+    </div>
+    ${image ? `<div class="service-image">
+        <img src="${esc(image)}" alt="${esc(s.image_alt || s.title)}" width="600" height="400" loading="lazy">
+    </div>` : ''}
+</div>`;
+    }).join('\n');
+
+    return `
+<section class="services-section" id="detailed-services">
+    <div class="container">
+        <div class="section-header">
+            <h2>${esc(data.heading || 'Our Services')}</h2>
+            ${data.intro ? `<p>${esc(data.intro)}</p>` : ''}
+        </div>
+${indent(blocks, 8)}
+    </div>
+</section>`;
+}
+
+function renderInsurance() {
+    const data = readJSON('insurance.json');
+    const plans = list(data.plans).filter(p => p && p.name);
+    const providers = list(data.providers).filter(p => p && p.name);
+    if (plans.length === 0 && providers.length === 0) return '';
+
+    const planHtml = plans.length ? `
+<div class="insurance-column">
+    <h3 class="cms-subheading"><i class="fas fa-file-medical" aria-hidden="true"></i> Accepted Insurance Plans</h3>
+    <ul class="insurance-list">${plans.map(p => `
+        <li><i class="fas fa-check-circle" aria-hidden="true"></i><div><strong>${esc(p.name)}</strong>${p.note ? `<span>${esc(p.note)}</span>` : ''}</div></li>`).join('')}
+    </ul>
+</div>` : '';
+
+    const provHtml = providers.length ? `
+<div class="insurance-column">
+    <h3 class="cms-subheading"><i class="fas fa-handshake" aria-hidden="true"></i> Contracted Providers</h3>
+    <ul class="insurance-list">${providers.map(p => {
+        const site = safeUrl(p.website);
+        const name = site ? `<a href="${esc(site)}" target="_blank" rel="noopener">${esc(p.name)}</a>` : esc(p.name);
+        return `
+        <li><i class="fas fa-check-circle" aria-hidden="true"></i><div><strong>${name}</strong>${p.type ? `<span>${esc(p.type)}</span>` : ''}</div></li>`;
+    }).join('')}
+    </ul>
+</div>` : '';
+
+    return `
+<section class="insurance-section" id="insurance" aria-labelledby="insurance-heading">
+    <div class="container">
+        <div class="section-header">
+            <h2 id="insurance-heading">Insurance &amp; Providers</h2>
+            <p>${esc(data.intro || 'We work with the following plans and providers. Contact us to confirm coverage for your situation.')}</p>
+        </div>
+        <div class="insurance-grid${plans.length && providers.length ? '' : ' insurance-grid-single'}">${indent(planHtml + provHtml, 8)}
+        </div>
+    </div>
+</section>`;
+}
+
+// ---------------------------------------------------------------- contact info
+
+function telHref(phone) {
+    return 'tel:' + String(phone || '').replace(/[^0-9+]/g, '');
+}
+
+function cityLine(c) {
+    return `${c.city || ''}${c.city && c.state ? ', ' : ''}${c.state || ''} ${c.zip || ''}`.trim();
+}
+
+function contactValues(c) {
+    return {
+        phone: c.phone || '',
+        email: c.email || '',
+        hours: c.hours || '',
+        hours_closed: c.hours_closed || '',
+        street: c.street || '',
+        city_line: cityLine(c)
+    };
+}
+
+function renderFooterContact(c) {
+    const addr = [c.street, cityLine(c)].filter(Boolean).join(', ');
+    const rows = [];
+    if (addr) rows.push(`
+    <div class="contact-item">
+        <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
+        <span>${esc(addr)}</span>
+    </div>`);
+    if (c.phone) rows.push(`
+    <div class="contact-item">
+        <i class="fas fa-phone-alt" aria-hidden="true"></i>
+        <a href="${esc(telHref(c.phone))}">${esc(c.phone)}</a>
+    </div>`);
+    if (c.email) rows.push(`
+    <div class="contact-item">
+        <i class="fas fa-envelope" aria-hidden="true"></i>
+        <a href="mailto:${esc(c.email)}">${esc(c.email)}</a>
+    </div>`);
+    if (c.hours) rows.push(`
+    <div class="contact-item">
+        <i class="fas fa-clock" aria-hidden="true"></i>
+        <span>${esc(c.hours)}</span>
+    </div>`);
+    return `
+<div class="footer-contact">
+    <h3>Contact Us</h3>${rows.join('')}
+</div>`;
+}
+
+function renderReferral(c) {
+    const steps = list(c.referral_steps).map(s => (typeof s === 'string' ? s : s && s.step)).filter(Boolean);
+    const has = c.referral_intro || c.referral_phone || c.referral_fax || c.referral_email || steps.length;
+    if (!has) return '';
+
+    const ways = [];
+    if (c.referral_phone) ways.push(`
+        <a class="referral-way" href="${esc(telHref(c.referral_phone))}"><i class="fas fa-phone-alt" aria-hidden="true"></i><span><strong>Call</strong>${esc(c.referral_phone)}</span></a>`);
+    if (c.referral_fax) ways.push(`
+        <div class="referral-way"><i class="fas fa-fax" aria-hidden="true"></i><span><strong>Fax</strong>${esc(c.referral_fax)}</span></div>`);
+    if (c.referral_email) ways.push(`
+        <a class="referral-way" href="mailto:${esc(c.referral_email)}"><i class="fas fa-envelope" aria-hidden="true"></i><span><strong>Email</strong>${esc(c.referral_email)}</span></a>`);
+
+    return `
+<section class="referral-section" id="referrals" aria-labelledby="referral-heading">
+    <div class="container">
+        <div class="referral-box">
+            <div class="referral-text">
+                <h2 id="referral-heading">Make a Referral</h2>
+                ${paragraphs(c.referral_intro).join('\n                ')}
+                ${c.referral_contact_name ? `<p class="referral-contact">Referral contact: <strong>${esc(c.referral_contact_name)}</strong></p>` : ''}
+                ${steps.length ? `<ol class="referral-steps">${steps.map(s => `
+                    <li>${esc(s)}</li>`).join('')}
+                </ol>` : ''}
+                <p class="referral-privacy"><i class="fas fa-lock" aria-hidden="true"></i> Please don't send health information through our website's contact form.</p>
+            </div>
+            ${ways.length ? `<div class="referral-ways">${ways.join('')}
+            </div>` : ''}
+        </div>
+    </div>
+</section>`;
+}
+
+// Update phone/email/hours/address wherever they're tagged in a page,
+// plus the search-engine data (JSON-LD) in the page head.
+function applyContact(file, c) {
+    const full = path.join(ROOT, file);
+    const src = fs.readFileSync(full, 'utf8');
+    const vals = contactValues(c);
+    let out = src.replace(/(<(span|a)\b[^>]*\bdata-cms="(\w+)"[^>]*>)[^<]*(<\/\2>)/g,
+        (m, open, tag, key, close) => (key in vals ? open + esc(vals[key]) + close : m));
+    out = out.replace(/<a\b[^>]*\bdata-cms-href="(tel|mailto)"[^>]*>/g, (tag, kind) => {
+        const href = kind === 'tel' ? telHref(vals.phone) : 'mailto:' + vals.email;
+        return tag.replace(/href="[^"]*"/, `href="${esc(href)}"`);
+    });
+    out = out.replace(/(<script type="application\/ld\+json">)([\s\S]*?)(<\/script>)/g, (m, a, json, b) => {
+        const j = (v) => JSON.stringify(String(v)).slice(1, -1);
+        let s = json;
+        if (vals.phone) s = s.replace(/("telephone"\s*:\s*")[^"]*(")/g, `$1${j(vals.phone)}$2`);
+        if (vals.email) s = s.replace(/("email"\s*:\s*")[^"]*(")/g, `$1${j(vals.email)}$2`);
+        if (c.street) s = s.replace(/("streetAddress"\s*:\s*")[^"]*(")/g, `$1${j(c.street)}$2`);
+        if (c.city) s = s.replace(/("addressLocality"\s*:\s*")[^"]*(")/g, `$1${j(c.city)}$2`);
+        if (c.state) s = s.replace(/("addressRegion"\s*:\s*")[^"]*(")/g, `$1${j(c.state)}$2`);
+        if (c.zip) s = s.replace(/("postalCode"\s*:\s*")[^"]*(")/g, `$1${j(c.zip)}$2`);
+        return a + s + b;
+    });
+    if (out !== src) fs.writeFileSync(full, out, 'utf8');
+}
+
 // ---------------------------------------------------------------- write
 
 function fill(file, name, html) {
@@ -413,6 +753,24 @@ try {
     fill('events.html', 'newsletter', renderNewsletter(settings));
     fill('index.html', 'announcements', renderAnnouncements());
     fill('social-services.html', 'resources', renderResources());
+
+    const about = readJSON('about.json');
+    fill('about.html', 'about-intro', renderAboutIntro(about));
+    fill('about.html', 'about-facility', renderAboutFacility(about));
+    fill('about.html', 'team', renderTeam());
+    fill('about.html', 'partners', renderPartners());
+    fill('services.html', 'services', renderServices());
+    fill('carebenactive.html', 'insurance', renderInsurance());
+
+    const contact = readJSON('contact.json');
+    fill('contact.html', 'referral', renderReferral(contact));
+    const pages = fs.readdirSync(ROOT).filter(f => f.endsWith('.html'));
+    pages.forEach(f => {
+        if (fs.readFileSync(path.join(ROOT, f), 'utf8').includes('<!-- CMS:footer-contact:start -->')) {
+            fill(f, 'footer-contact', renderFooterContact(contact));
+        }
+        applyContact(f, contact);
+    });
 
     warnings.forEach(w => console.warn('WARNING: ' + w));
     console.log('Content build finished.');
