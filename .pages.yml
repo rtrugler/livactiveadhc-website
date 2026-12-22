@@ -4,8 +4,16 @@
 # files in /content; Netlify then rebuilds the site (scripts/build-content.js).
 
 media:
-  input: images
-  output: /images
+  - name: images
+    input: images
+    output: /images
+    categories: [image]
+    rename: safe
+  - name: documents
+    input: documents
+    output: /documents
+    extensions: [pdf]
+    rename: safe
 
 content:
   - name: announcements
@@ -103,6 +111,130 @@ content:
         description: For example "Call or fax us the referral form", "We schedule an intake visit"
         type: string
         list: true
+
+  - name: upcoming-events
+    label: Upcoming Events Calendar (Events page)
+    type: file
+    path: content/upcoming-events.json
+    fields:
+      - name: events
+        label: Upcoming events
+        description: Shown on the calendar and in the "Coming Up" list on the Events page. Past events drop off automatically. If nothing is coming up, the calendar is hidden.
+        type: object
+        list: true
+        fields:
+          - name: title
+            label: Event name
+            type: string
+            required: true
+          - name: date
+            label: Date
+            description: For a repeating event, the first date it happens.
+            type: date
+            required: true
+            options:
+              format: yyyy-MM-dd
+          - name: start_time
+            label: Start time (optional)
+            description: For example "10:00 AM"
+            type: string
+          - name: end_time
+            label: End time (optional)
+            description: For example "11:30 AM"
+            type: string
+          - name: category
+            label: Category (sets the colour on the calendar)
+            type: select
+            default: special
+            options:
+              values:
+                - { value: special, label: Special Event }
+                - { value: holiday, label: Holiday }
+                - { value: arts, label: Arts & Crafts }
+                - { value: music, label: Music & Entertainment }
+                - { value: health, label: Health & Wellness }
+                - { value: outing, label: Outing / Trip }
+                - { value: family, label: Family & Community }
+                - { value: other, label: Other }
+          - name: location
+            label: Location (optional)
+            description: Leave empty if it's at the center.
+            type: string
+          - name: description
+            label: Description (optional)
+            type: text
+          - name: image
+            label: Flyer or photo (optional)
+            type: image
+          - name: repeat
+            label: Repeats
+            type: select
+            default: none
+            options:
+              values:
+                - { value: none, label: Does not repeat }
+                - { value: weekly, label: Every week }
+                - { value: biweekly, label: Every 2 weeks }
+                - { value: monthly, label: Every month (same date) }
+          - name: repeat_until
+            label: Repeat until (optional)
+            description: The last date of a repeating event. Leave empty to repeat for the next 12 months.
+            type: date
+            default: ""
+            options:
+              format: yyyy-MM-dd
+
+  - name: documents
+    label: Newsletter, Activity Calendar & Applications (PDFs)
+    type: file
+    path: content/documents.json
+    fields:
+      - name: newsletter_pdf
+        label: Monthly newsletter (PDF)
+        description: Upload this month's newsletter. To replace it, upload the new PDF here and save.
+        type: file
+        options:
+          media: documents
+          extensions: [pdf]
+      - name: newsletter_label
+        label: Newsletter title (optional)
+        description: For example "December 2026 Newsletter"
+        type: string
+      - name: activity_calendar_pdf
+        label: Monthly activity calendar (PDF)
+        type: file
+        options:
+          media: documents
+          extensions: [pdf]
+      - name: activity_calendar_label
+        label: Activity calendar title (optional)
+        description: For example "December 2026 Activity Calendar"
+        type: string
+      - name: participant_application
+        label: Participant application (PDF)
+        description: A blank form for people to download and print. Shown on the Contact page.
+        type: file
+        options:
+          media: documents
+          extensions: [pdf]
+      - name: employment_application
+        label: Employment application (PDF)
+        description: Shown on the Contact and Careers pages.
+        type: file
+        options:
+          media: documents
+          extensions: [pdf]
+      - name: volunteer_application
+        label: Volunteer application (PDF)
+        description: Shown on the Contact and Careers pages.
+        type: file
+        options:
+          media: documents
+          extensions: [pdf]
+      - name: return_instructions
+        label: How to return completed applications
+        description: Shown under the application downloads. Don't ask people to email completed participant applications.
+        type: text
 
   - name: team
     label: Our Team (About page)
@@ -523,21 +655,3 @@ content:
             label: Website
             description: A full web address, starting with https://
             type: string
-
-  - name: settings
-    label: Calendar & Newsletter Links
-    type: file
-    path: content/settings.json
-    fields:
-      - name: google_calendar_id
-        label: Google Calendar ID
-        description: From Google Calendar > Settings > your calendar > Integrate calendar. Leave empty to hide the calendar.
-        type: string
-      - name: newsletter_url
-        label: Newsletter PDF link
-        description: The Google Drive share link for the monthly newsletter.
-        type: string
-      - name: activity_calendar_url
-        label: Activity Calendar PDF link
-        description: The Google Drive share link for the monthly activity calendar.
-        type: string

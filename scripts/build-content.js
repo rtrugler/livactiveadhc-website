@@ -228,12 +228,116 @@ ${indent(cards, 12)}
 </section>`;
 }
 
-function renderCalendar(settings) {
-    const id = String(settings.google_calendar_id || '').trim();
-    if (!id) return ''; // no calendar connected yet -> hide the section
+// Uploaded PDFs: "/documents/x.pdf" -> "documents/x.pdf"; skip missing files
+function doc(src, where) {
+    if (!src) return null;
+    let s = String(src).trim();
+    if (/^https?:\/\//i.test(s)) return s;
+    s = s.replace(/^\/+/, '');
+    if (!fs.existsSync(path.join(ROOT, decodeURI(s)))) {
+        warnings.push(`Missing document skipped (${where}): ${src}`);
+        return null;
+    }
+    return s;
+}
 
-    const src = encodeURIComponent(id);
-    const base = `https://calendar.google.com/calendar/embed?src=${src}&amp;ctz=America%2FNew_York&amp;showTitle=0&amp;showPrint=0&amp;showCalendars=0&amp;showTz=0&amp;wkst=1`;
+const EVENT_CATEGORIES = {
+    special: 'Special Event',
+    holiday: 'Holiday',
+    arts: 'Arts & Crafts',
+    music: 'Music & Entertainment',
+    health: 'Health & Wellness',
+    outing: 'Outing / Trip',
+    family: 'Family & Community',
+    other: 'Other'
+};
+
+function timeToMinutes(t) {
+    const m = /^(\d{1,2})(?::(\d{2}))?\s*([ap])\.?m?\.?$/i.exec(String(t || '').trim());
+    if (!m) return 0;
+    let h = +m[1] % 12;
+    if (/p/i.test(m[3])) h += 12;
+    return h * 60 + (+m[2] || 0);
+}
+
+function addDays(isoDate, n) {
+    const [y, m, d] = isoDate.split('-').map(Number);
+    const dt = new Date(Date.UTC(y, m - 1, d + n));
+    return dt.toISOString().slice(0, 10);
+}
+
+function addMonths(isoDate, n) {
+    const [y, m, d] = isoDate.split('-').map(Number);
+    const dt = new Date(Date.UTC(y, m - 1 + n, d));
+    // Skip months without that day (e.g. the 31st)
+    return dt.getUTCDate() === d ? dt.toISOString().slice(0, 10) : null;
+}
+
+// Expand repeating events into single dates, from the start of last month
+// to 12 months ahead.
+function eventOccurrences() {
+    const today = todayInBoston();
+    const from = addMonths(today.slice(0, 8) + '01', -1);
+    const until = addMonths(today.slice(0, 8) + '01', 12);
+    const out = [];
+
+    list(readJSON('upcoming-events.json').events).forEach((ev, i) => {
+        if (!ev || !ev.title || !isoDay(ev.date)) return;
+        const base = {
+            t: String(ev.title),
+            s: String(ev.start_time || '').trim(),
+            e: String(ev.end_time || '').trim(),
+            c: EVENT_CATEGORIES[ev.category] ? ev.category : 'other',
+            l: String(ev.location || '').trim(),
+            desc: String(ev.description || '').trim(),
+            img: img(ev.image, `upcoming event "${ev.title}" flyer`) || ''
+        };
+        const repeat = ev.repeat || 'none';
+        const stop = isoDay(ev.repeat_until) || until;
+        const start = isoDay(ev.date);
+        for (let k = 0; k < 400; k++) {
+            let d;
+            if (repeat === 'weekly') d = addDays(start, 7 * k);
+            else if (repeat === 'biweekly') d = addDays(start, 14 * k);
+            else if (repeat === 'monthly') {
+                d = addMonths(start, k);
+                if (!d) continue; // e.g. no 31st this month
+            } else {
+                if (k > 0) break;
+                d = start;
+            }
+            if (d > stop || d > until) break;
+            if (d >= from) out.push({ d, ...base });
+        }
+    });
+
+    return out.sort((a, b) => a.d.localeCompare(b.d) || timeToMinutes(a.s) - timeToMinutes(b.s));
+}
+
+function renderUpcomingCalendar() {
+    const occ = eventOccurrences();
+    const today = todayInBoston();
+    if (!occ.some(o => o.d >= today)) return ''; // nothing coming up -> hide
+
+    const used = [...new Set(occ.map(o => o.c))];
+    const legend = Object.keys(EVENT_CATEGORIES).filter(k => used.includes(k)).map(k => `
+        <div class="legend-item"><span class="legend-dot cms-cat-${k}"></span><span>${esc(EVENT_CATEGORIES[k])}</span></div>`).join('');
+
+    // Static "Coming Up" list for visitors without JavaScript and for search
+    // engines; the calendar script refreshes it with the visitor's own date.
+    const upcoming = occ.filter(o => o.d >= today).slice(0, 6).map(o => `
+        <div class="cms-event-item">
+            <span class="cms-event-bar cms-cat-${o.c}" aria-hidden="true"></span>
+            <div class="cms-event-info">
+                <span class="cms-event-date">${esc(prettyDate(o.d))}</span>
+                <h4>${esc(o.t)}</h4>
+                ${o.s ? `<p class="cms-event-meta"><span>${esc(o.s)}${o.e ? ' – ' + esc(o.e) : ''}</span></p>` : ''}
+                ${o.desc ? `<p>${esc(o.desc)}</p>` : ''}
+            </div>
+        </div>`).join('');
+
+    // Keep the embedded JSON safe inside a <script> tag
+    const json = JSON.stringify(occ).replace(/</g, '\\u003c');
 
     return `
 <section class="upcoming-events-section" id="upcoming-events">
@@ -243,31 +347,61 @@ function renderCalendar(settings) {
             <p>Stay updated on all our scheduled activities and special events</p>
         </div>
 
-        <div class="calendar-container gcal-container">
-            <!-- Month view (tablets and computers) -->
-            <iframe class="gcal-embed gcal-month"
-                src="${base}&amp;mode=MONTH"
-                title="Liv Active calendar of upcoming events (month view)"
-                loading="lazy"></iframe>
-            <!-- List view (phones) -->
-            <iframe class="gcal-embed gcal-agenda"
-                src="${base}&amp;mode=AGENDA&amp;showTabs=0"
-                title="Liv Active calendar of upcoming events (list view)"
-                loading="lazy"></iframe>
+        <div class="calendar-container cms-calendar" id="cms-calendar">
+            <div class="calendar-nav">
+                <h3 class="cms-cal-title" aria-live="polite"></h3>
+                <div class="calendar-controls">
+                    <button type="button" class="calendar-nav-btn cms-cal-prev" aria-label="Previous month">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    <button type="button" class="calendar-nav-btn cms-cal-next" aria-label="Next month">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+
+            <table class="calendar-table cms-cal-table">
+                <thead>
+                    <tr>
+                        <th scope="col"><abbr title="Sunday">Sun</abbr></th>
+                        <th scope="col"><abbr title="Monday">Mon</abbr></th>
+                        <th scope="col"><abbr title="Tuesday">Tue</abbr></th>
+                        <th scope="col"><abbr title="Wednesday">Wed</abbr></th>
+                        <th scope="col"><abbr title="Thursday">Thu</abbr></th>
+                        <th scope="col"><abbr title="Friday">Fri</abbr></th>
+                        <th scope="col"><abbr title="Saturday">Sat</abbr></th>
+                    </tr>
+                </thead>
+                <tbody class="cms-cal-body"></tbody>
+            </table>
+
+            <div class="cms-cal-detail" tabindex="-1" hidden></div>
+
+            <div class="calendar-legend">${legend}
+            </div>
+        </div>
+
+        <div class="cms-upcoming">
+            <h3 class="cms-subheading">Coming Up</h3>
+            <div class="cms-upcoming-list" id="cms-upcoming-list">${upcoming}
+            </div>
         </div>
     </div>
+    <script type="application/json" id="cms-events-data">${json}</script>
+    <script src="assets/js/events-calendar.js" defer></script>
 </section>`;
 }
 
-function renderNewsletter(settings) {
+function renderNewsletter() {
+    const d = readJSON('documents.json');
     const cards = [];
-    const news = safeUrl(settings.newsletter_url);
-    const cal = safeUrl(settings.activity_calendar_url);
+    const news = doc(d.newsletter_pdf, 'newsletter');
+    const cal = doc(d.activity_calendar_pdf, 'activity calendar');
 
     if (news) cards.push(`
     <a class="newsletter-card" href="${esc(news)}" target="_blank" rel="noopener">
         <span class="newsletter-icon"><i class="fas fa-newspaper" aria-hidden="true"></i></span>
-        <h3>Monthly Newsletter</h3>
+        <h3>${esc(d.newsletter_label || 'Monthly Newsletter')}</h3>
         <p>News, highlights and announcements from our center.</p>
         <span class="btn btn-primary">View Newsletter (PDF)</span>
     </a>`);
@@ -275,12 +409,12 @@ function renderNewsletter(settings) {
     if (cal) cards.push(`
     <a class="newsletter-card" href="${esc(cal)}" target="_blank" rel="noopener">
         <span class="newsletter-icon"><i class="fas fa-calendar-check" aria-hidden="true"></i></span>
-        <h3>Activity Calendar</h3>
+        <h3>${esc(d.activity_calendar_label || 'Activity Calendar')}</h3>
         <p>Our full schedule of daily activities for the month.</p>
         <span class="btn btn-secondary">View Activity Calendar (PDF)</span>
     </a>`);
 
-    if (cards.length === 0) return ''; // nothing linked yet -> hide the section
+    if (cards.length === 0) return '';
 
     return `
 <section class="newsletter-section" id="newsletter">
@@ -292,6 +426,41 @@ function renderNewsletter(settings) {
 
         <div class="newsletter-grid${cards.length === 1 ? ' newsletter-grid-single' : ''}">${indent(cards.join('\n'), 4)}
         </div>
+    </div>
+</section>`;
+}
+
+const APPLICATIONS = [
+    { key: 'participant_application', title: 'Participant Application', icon: 'user-plus', text: 'For adults interested in joining our day program.' },
+    { key: 'employment_application', title: 'Employment Application', icon: 'briefcase', text: 'Join our caring team of professionals.' },
+    { key: 'volunteer_application', title: 'Volunteer Application', icon: 'hands-helping', text: 'Share your time and talents with our participants.' }
+];
+
+function renderApplications(keys, heading, intro) {
+    const d = readJSON('documents.json');
+    const forms = APPLICATIONS.filter(a => keys.includes(a.key))
+        .map(a => ({ ...a, href: doc(d[a.key], a.title) }))
+        .filter(a => a.href);
+    if (forms.length === 0) return '';
+
+    const cards = forms.map(a => `
+    <a class="application-card" href="${esc(a.href)}" target="_blank" rel="noopener" download>
+        <span class="newsletter-icon"><i class="fas fa-${a.icon}" aria-hidden="true"></i></span>
+        <h3>${esc(a.title)}</h3>
+        <p>${esc(a.text)}</p>
+        <span class="btn btn-primary"><i class="fas fa-download" aria-hidden="true"></i> Download (PDF)</span>
+    </a>`).join('\n');
+
+    return `
+<section class="applications-section" id="applications" aria-labelledby="applications-heading">
+    <div class="container">
+        <div class="section-header">
+            <h2 id="applications-heading">${esc(heading)}</h2>
+            <p>${esc(intro)}</p>
+        </div>
+        <div class="applications-grid">${indent(cards, 4)}
+        </div>
+        ${d.return_instructions ? `<p class="applications-note"><i class="fas fa-lock" aria-hidden="true"></i> ${esc(d.return_instructions)}</p>` : ''}
     </div>
 </section>`;
 }
@@ -746,11 +915,16 @@ function fill(file, name, html) {
 }
 
 try {
-    const settings = readJSON('settings.json');
     fill('events.html', 'gallery', renderGallery());
     fill('events.html', 'featured-events', renderFeaturedEvents());
-    fill('events.html', 'calendar', renderCalendar(settings));
-    fill('events.html', 'newsletter', renderNewsletter(settings));
+    fill('events.html', 'calendar', renderUpcomingCalendar());
+    fill('events.html', 'newsletter', renderNewsletter());
+    fill('contact.html', 'applications', renderApplications(
+        ['participant_application', 'employment_application', 'volunteer_application'],
+        'Applications & Forms', 'Download, print and complete the application you need'));
+    fill('careers.html', 'applications', renderApplications(
+        ['employment_application', 'volunteer_application'],
+        'Prefer a Paper Application?', 'Download, print and complete an application'));
     fill('index.html', 'announcements', renderAnnouncements());
     fill('social-services.html', 'resources', renderResources());
 

@@ -1,36 +1,335 @@
 /* =============================================
    Styles for the sections edited in Pages CMS
-   (calendar, newsletter, announcements, resources, team, partners, insurance, referrals).
+   (events calendar, newsletter, applications, announcements, resources,
+   team, partners, insurance, referrals).
    Loaded on the pages that have those sections.
 ============================================= */
 
 /* =============================================
-   Google Calendar embed (events.html)
+   Events calendar (events.html, from Pages CMS)
 ============================================= */
-.gcal-container {
-    padding: 1rem;
+.cms-cal-title {
+    font-size: 1.5rem;
+    color: var(--primary-dark);
+    margin: 0;
 }
 
-.gcal-embed {
+.cms-calendar .calendar-nav-btn:disabled {
+    opacity: 0.35;
+    cursor: default;
+}
+
+.cms-calendar .calendar-nav-btn:disabled:hover {
+    background-color: rgba(var(--primary-rgb), 0.1);
+    color: var(--primary);
+}
+
+.cms-cal-table {
+    table-layout: fixed;
+}
+
+.cms-cal-table abbr {
+    text-decoration: none;
+}
+
+.cms-cal-table td {
+    height: 96px;
+    padding: 0;
+}
+
+.cms-cal-table td.cms-cal-empty {
+    border-color: transparent;
+}
+
+.cms-cal-table td.cms-cal-empty:hover {
+    background: none;
+}
+
+.cms-cal-table td > .cms-cal-day {
     display: block;
-    width: 100%;
-    height: 650px;
-    border: 0;
-    border-radius: var(--radius-md);
+    padding: 0.4rem 0.5rem;
 }
 
-.gcal-agenda {
-    display: none;
+.cms-cal-past {
+    opacity: 0.55;
+}
+
+.cms-cal-today {
+    background-color: rgba(var(--primary-rgb), 0.08);
+    box-shadow: inset 0 0 0 2px var(--primary);
+}
+
+.cms-cal-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+    height: 100%;
+    min-height: 96px;
+    padding: 0.4rem 0.35rem;
+    background: none;
+    border: none;
+    border-radius: var(--radius-sm);
+    text-align: left;
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+}
+
+.cms-cal-btn:hover,
+.cms-cal-btn[aria-pressed="true"] {
+    background-color: rgba(var(--primary-rgb), 0.12);
+}
+
+.cms-cal-btn:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: -2px;
+}
+
+.cms-cal-btn .cms-cal-day {
+    padding: 0 0.15rem 0.25rem;
+    font-weight: 600;
+}
+
+.cms-cal-chips {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+}
+
+.cms-chip {
+    display: block;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 0.72rem;
+    line-height: 1.35;
+    color: #fff;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.cms-chip-more {
+    font-size: 0.72rem;
+    color: var(--primary-dark);
+    font-weight: 600;
+    padding-left: 4px;
+}
+
+/* Category colours */
+.cms-cat-special { background-color: #E0645A; }
+.cms-cat-holiday { background-color: #C0392B; }
+.cms-cat-arts { background-color: #E0A100; }
+.cms-cat-music { background-color: #3E9B48; }
+.cms-cat-health { background-color: #1E88E5; }
+.cms-cat-outing { background-color: #8E44AD; }
+.cms-cat-family { background-color: #16A085; }
+.cms-cat-other { background-color: #607D8B; }
+
+.cms-calendar .calendar-legend {
+    flex-wrap: wrap;
+    gap: 0.75rem 1.5rem;
+}
+
+.cms-cal-detail {
+    margin-top: 1.25rem;
+    padding: 1.25rem 1.5rem;
+    border-radius: var(--radius-md);
+    background-color: var(--light);
+}
+
+.cms-cal-detail:focus {
+    outline: none;
+}
+
+.cms-cal-detail h3 {
+    margin: 0 0 0.75rem;
+    font-size: 1.2rem;
+    color: var(--primary-dark);
+}
+
+.cms-event-item {
+    display: flex;
+    gap: 1rem;
+    padding: 0.85rem 0;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.cms-event-item:last-child {
+    border-bottom: none;
+}
+
+.cms-event-bar {
+    flex-shrink: 0;
+    width: 5px;
+    border-radius: 3px;
+}
+
+.cms-event-info {
+    min-width: 0;
+}
+
+.cms-event-info h4 {
+    margin: 0 0 0.25rem;
+    font-size: 1.1rem;
+    color: var(--dark);
+}
+
+.cms-event-info p {
+    margin: 0 0 0.4rem;
+}
+
+.cms-event-info img {
+    display: block;
+    max-width: 280px;
+    width: 100%;
+    margin-top: 0.5rem;
+    border-radius: var(--radius-sm);
+}
+
+.cms-event-date {
+    display: block;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--primary);
+    margin-bottom: 0.15rem;
+}
+
+.cms-event-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.25rem;
+    font-size: 0.92rem;
+    color: #666;
+}
+
+.cms-event-meta i {
+    color: var(--primary);
+    margin-right: 0.2rem;
+}
+
+.cms-upcoming {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.cms-upcoming-list {
+    background-color: var(--white);
+    border-radius: var(--radius-lg);
+    padding: 0.75rem 2rem;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+}
+
+.cms-upcoming-empty {
+    margin: 1rem 0;
+    text-align: center;
 }
 
 @media (max-width: 768px) {
-    .gcal-month {
+    .cms-cal-table td,
+    .cms-cal-btn {
+        height: 56px;
+        min-height: 56px;
+    }
+
+    .cms-cal-btn {
+        align-items: center;
+        padding: 0.3rem 0.1rem;
+    }
+
+    .cms-cal-btn .cms-cal-day {
+        padding: 0 0 0.2rem;
+    }
+
+    /* On phones, events show as coloured dots */
+    .cms-cal-chips {
+        flex-direction: row;
+        justify-content: center;
+        gap: 3px;
+    }
+
+    .cms-chip {
+        width: 8px;
+        height: 8px;
+        padding: 0;
+        border-radius: 50%;
+        font-size: 0;
+    }
+
+    .cms-chip-more {
         display: none;
     }
-    .gcal-agenda {
-        display: block;
-        height: 500px;
+
+    .cms-upcoming-list {
+        padding: 0.5rem 1.25rem;
     }
+
+    .cms-calendar .calendar-legend {
+        flex-direction: row;
+        justify-content: center;
+        font-size: 0.85rem;
+        gap: 0.4rem 1rem;
+    }
+}
+
+/* =============================================
+   Applications & Forms (contact.html, careers.html)
+============================================= */
+.applications-section {
+    background-color: var(--white);
+    padding: 5rem 0;
+}
+
+.applications-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 300px));
+    justify-content: center;
+    gap: 1.75rem;
+    margin-top: 2rem;
+}
+
+.application-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 0.75rem;
+    padding: 2.25rem 1.75rem;
+    background-color: var(--light);
+    border-radius: var(--radius-lg);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    color: var(--dark);
+    text-decoration: none;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.application-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12);
+}
+
+.application-card h3 {
+    margin: 0;
+    color: var(--primary-dark);
+    font-size: 1.25rem;
+}
+
+.application-card p {
+    margin: 0 0 0.5rem;
+}
+
+.applications-note {
+    max-width: 700px;
+    margin: 2rem auto 0;
+    text-align: center;
+    font-size: 0.95rem;
+    color: #666;
+}
+
+.applications-note i {
+    color: var(--primary);
+    margin-right: 0.3rem;
 }
 
 /* =============================================

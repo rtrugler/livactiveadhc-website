@@ -10,7 +10,8 @@ Staff edit parts of the site at **app.pagescms.org** (Pages CMS). No code is inv
 | Event Gallery slideshow | `content/gallery.json` | `events.html` |
 | Featured Events | `content/featured-events.json` | `events.html` |
 | Community Resources | `content/resources.json` | `social-services.html` |
-| Google Calendar ID, newsletter and activity calendar links | `content/settings.json` | `events.html` |
+| Upcoming events calendar (with repeating events) | `content/upcoming-events.json` | `events.html` (calendar drawn by `assets/js/events-calendar.js`) |
+| Newsletter, activity calendar and application PDFs | `content/documents.json` (files in `documents/`) | `events.html`, `contact.html`, `careers.html` |
 | Phone, email, address, hours, referral info | `content/contact.json` | Every page (header bar, footer, buttons, contact page, search-engine data) and the referral box on `contact.html` |
 | Our Team | `content/team.json` | `about.html` |
 | About Us text and Our Facility | `content/about.json` | `about.html` |
@@ -18,7 +19,7 @@ Staff edit parts of the site at **app.pagescms.org** (Pages CMS). No code is inv
 | Program Services | `content/services.json` | `services.html` |
 | Insurance plans & contracted providers | `content/insurance.json` | `carebenactive.html` |
 
-- `.pages.yml` defines the editor's forms. Uploaded photos go into `images/`.
+- `.pages.yml` defines the editor's forms. Uploaded photos go into `images/`, uploaded PDFs into `documents/`.
 - `scripts/build-content.js` fills the pages from the data files. Netlify runs it on every deploy (`netlify.toml`). If it fails, Netlify keeps the current live site.
 - Styles for these sections are in `assets/css/cms.css`.
 
@@ -35,4 +36,4 @@ The phone number, email, hours and address also appear inside normal page text. 
 
 ## Empty sections hide themselves
 
-If a list is empty (or the calendar ID or newsletter links are blank), that section doesn't appear on the site. Images that don't exist in the repo are skipped and listed as warnings in the Netlify deploy log.
+If a list is empty (or no PDF has been uploaded, or no events are coming up), that section doesn't appear on the site. Images that don't exist in the repo are skipped and listed as warnings in the Netlify deploy log.
