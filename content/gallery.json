@@ -1,0 +1,28 @@
+{
+  "slides": [
+    {
+      "image": "/images/event6.jpg",
+      "alt": "Seniors enjoying a music session",
+      "title": "Petting Zoo Visit",
+      "caption": "Our residents enjoyed a visit by the local petting zoo"
+    },
+    {
+      "image": "/images/event2.jpg",
+      "alt": "Holiday celebration with decorations",
+      "title": "Holiday Celebrations",
+      "caption": "Special decorations for our festive gatherings"
+    },
+    {
+      "image": "/images/activity4.jpg",
+      "alt": "Art workshop with colorful paintings",
+      "title": "Arts & Crafts Workshop",
+      "caption": "Creative expression through various art mediums"
+    },
+    {
+      "image": "/images/garden1.jpg",
+      "alt": "Community garden activity",
+      "title": "Community Garden",
+      "caption": "Residents enjoy gardening in our outdoor space"
+    }
+  ]
+}

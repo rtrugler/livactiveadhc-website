@@ -18,6 +18,7 @@
     
     <link rel="stylesheet" href="assets/css/styles.css">
     <link rel="stylesheet" href="assets/css/fixes.css">
+    <link rel="stylesheet" href="assets/css/cms.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -37,8 +38,8 @@
     <div class="top-bar">
         <div class="container">
             <div class="contact-info">
-                <a href="tel:5085671130" class="phone-link" aria-label="Call our office">
-                    <i class="fas fa-phone-alt" aria-hidden="true"></i> Call Us Today! (508) 567-1130
+                <a href="tel:5085671130" data-cms-href="tel" class="phone-link" aria-label="Call our office">
+                    <i class="fas fa-phone-alt" aria-hidden="true"></i> Call Us Today! <span data-cms="phone">(508) 567-1130</span>
                 </a>
             </div>
         </div>
@@ -158,19 +159,19 @@
             </div>
         </section>  
         
-        <!-- Event Gallery Section -->
+        <!-- CMS:gallery:start -->
         <section class="event-gallery-section" id="event-gallery">
             <div class="container">
                 <div class="section-header">
                     <h2>Event Gallery</h2>
                     <p>Browse through our collection of memorable moments and activities at Liv Active</p>
                 </div>
-                
+
                 <div class="gallery-slider-container">
                     <button class="gallery-nav gallery-prev" aria-label="Previous image">
                         <i class="fas fa-chevron-left"></i>
                     </button>
-                    
+
                     <div class="gallery-slider">
                         <div class="gallery-slide active">
                             <img src="images/event6.jpg" alt="Seniors enjoying a music session" class="gallery-img">
@@ -189,7 +190,7 @@
                         <div class="gallery-slide">
                             <img src="images/activity4.jpg" alt="Art workshop with colorful paintings" class="gallery-img">
                             <div class="gallery-caption">
-                                <h3>Arts & Crafts Workshop</h3>
+                                <h3>Arts &amp; Crafts Workshop</h3>
                                 <p>Creative expression through various art mediums</p>
                             </div>
                         </div>
@@ -201,12 +202,12 @@
                             </div>
                         </div>
                     </div>
-                    
+
                     <button class="gallery-nav gallery-next" aria-label="Next image">
                         <i class="fas fa-chevron-right"></i>
                     </button>
                 </div>
-                
+
                 <div class="gallery-indicators">
                     <button class="indicator active" data-slide="0" aria-label="Go to slide 1"></button>
                     <button class="indicator" data-slide="1" aria-label="Go to slide 2"></button>
@@ -215,326 +216,229 @@
                 </div>
             </div>
         </section>
+        <!-- CMS:gallery:end -->
         
-                <!-- Featured Events Section -->
-                <section class="featured-events-section" id="featured-events">
-                    <div class="container">
-                        <div class="section-header">
-                            <h2>Our Featured Events</h2>
-                            <p>Discover the special celebrations and memorable experiences we create for our community</p>
-                        </div>
-                        
-                        <div class="events-grid">
-                            <!-- Cinco de Mayo Event -->
-                            <div class="event-card">
-                                <div class="event-image-container">
-                                    <img src="images/cinco1.jpg" alt="Cinco de Mayo celebration with colorful decorations" loading="lazy" class="main-event-image">
-                                    <div class="event-overlay">
-                                        <button class="expand-gallery-btn" data-gallery="cinco" aria-label="View Cinco de Mayo gallery">
-                                            <i class="fas fa-images"></i>
-                                            <span>View Gallery</span>
-                                        </button>
-                                    </div>
-                                    <div class="event-badge">
-                                        <span>Special Event</span>
-                                    </div>
-                                </div>
-                                <div class="event-content">
-                                    <div class="event-meta">
-                                        <div class="event-date">
-                                            <i class="fas fa-calendar-alt"></i>
-                                            <span>May 5th, 2025</span>
-                                        </div>
-                                    </div>
-                                    <h3>Cinco de Mayo Celebration</h3>
-                                    <p>A vibrant celebration of Mexican culture featuring authentic decorations, traditional music, delicious Mexican cuisine, and festive activities that brought joy and cultural enrichment to our community.</p>
-                                    
-                                    <div class="event-highlights">
-                                        <div class="highlight-item">
-                                            <i class="fas fa-music"></i>
-                                            <span>Live Mariachi Music</span>
-                                        </div>
-                                        <div class="highlight-item">
-                                            <i class="fas fa-utensils"></i>
-                                            <span>Authentic Mexican Food</span>
-                                        </div>
-                                        <div class="highlight-item">
-                                            <i class="fas fa-palette"></i>
-                                            <span>Arts & Crafts</span>
-                                        </div>
-                                    </div>
-                                    
-                                    <!-- Hidden gallery images for lightbox -->
-                                    <div class="hidden-gallery" data-gallery="cinco">
-                                        <img src="images/cinco1.jpg" alt="Cinco de Mayo decorations and setup">
-                                        <img src="images/cinco2.jpg" alt="Residents enjoying Mexican music">
-                                        <img src="images/cinco3.jpg" alt="Traditional Mexican food display">
-                                        <img src="images/cinco4.jpg" alt="Arts and crafts activity">
-                                        <img src="images/cinco5.jpg" alt="Piñata breaking activity">
-                                        <img src="images/cinco6.jpg" alt="Group photo of celebration">
-                                        <img src="images/cinco7.jpg" alt="Dancing and music">
-                                        <img src="images/cinco8.jpg" alt="Happy residents with decorations">
-                                    </div>
-                                </div>
-                            </div>
-                            
-                            <!-- Garden Event -->
-                            <div class="event-card">
-                                <div class="event-image-container">
-                                    <img src="images/garden1.jpg" alt="Community garden planting event" loading="lazy" class="main-event-image">
-                                    <div class="event-overlay">
-                                        <button class="expand-gallery-btn" data-gallery="garden" aria-label="View Garden Event gallery">
-                                            <i class="fas fa-images"></i>
-                                            <span>View Gallery</span>
-                                        </button>
-                                    </div>
-                                    <div class="event-badge">
-                                        <span>Seasonal Event</span>
-                                    </div>
-                                </div>
-                                <div class="event-content">
-                                    <div class="event-meta">
-                                        <div class="event-date">
-                                            <i class="fas fa-calendar-alt"></i>
-                                            <span>April 14th, 2025</span>
-                                        </div>
-                                    </div>
-                                    <h3>Spring Garden Planting</h3>
-                                    <p>Our annual spring garden planting event where residents work together to plant flowers, vegetables, and herbs in our accessible raised garden beds, connecting with nature and each other through therapeutic gardening activities.</p>
-                                    
-                                    <div class="event-highlights">
-                                        <div class="highlight-item">
-                                            <i class="fas fa-seedling"></i>
-                                            <span>Planting Seeds</span>
-                                        </div>
-                                        <div class="highlight-item">
-                                            <i class="fas fa-leaf"></i>
-                                            <span>Fresh Air Activity</span>
-                                        </div>
-                                        <div class="highlight-item">
-                                            <i class="fas fa-hands-helping"></i>
-                                            <span>Teamwork</span>
-                                        </div>
-                                    </div>
-                                    
-                                    <!-- Hidden gallery images for lightbox -->
-                                    <div class="hidden-gallery" data-gallery="garden">
-                                        <img src="images/garden1.jpg" alt="Overview of garden planting day">
-                                        <img src="images/garden2.jpg" alt="Residents planting seeds">
-                                        <img src="images/garden3.jpg" alt="Watering newly planted seeds">
-                                        <img src="images/garden4.jpg" alt="Creating plant markers">
-                                        <img src="images/garden5.jpg" alt="Group working together">
-                                        <img src="images/garden6.jpg" alt="Enjoying the outdoor activity">
-                                        <img src="images/garden7.jpg" alt="Finished garden beds">
-                                    </div>
-                                </div>
-                            </div>
-                            
-                            <!-- Petting Zoo Event -->
-                            <div class="event-card">
-                                <div class="event-image-container">
-                                    <img src="images/zoo1.jpg" alt="Petting zoo visit with friendly animals" loading="lazy" class="main-event-image">
-                                    <div class="event-overlay">
-                                        <button class="expand-gallery-btn" data-gallery="zoo" aria-label="View Petting Zoo gallery">
-                                            <i class="fas fa-images"></i>
-                                            <span>View Gallery</span>
-                                        </button>
-                                    </div>
-                                    <div class="event-badge">
-                                        <span>Community Visit</span>
-                                    </div>
-                                </div>
-                                <div class="event-content">
-                                    <div class="event-meta">
-                                        <div class="event-date">
-                                            <i class="fas fa-calendar-alt"></i>
-                                            <span>April 8th, 2025</span>
-                                        </div>
-                                    </div>
-                                    <h3>Mobile Petting Zoo Visit</h3>
-                                    <p>A delightful visit from our local mobile petting zoo, bringing gentle farm animals for residents to interact with, pet, and learn about, creating magical moments of joy and connection through animal therapy.</p>
-                                    
-                                    <div class="event-highlights">
-                                        <div class="highlight-item">
-                                            <i class="fas fa-paw"></i>
-                                            <span>Animal Interactions</span>
-                                        </div>
-                                        <div class="highlight-item">
-                                            <i class="fas fa-heart"></i>
-                                            <span>Therapeutic Benefits</span>
-                                        </div>
-                                        <div class="highlight-item">
-                                            <i class="fas fa-camera"></i>
-                                            <span>Photo Opportunities</span>
-                                        </div>
-                                    </div>
-                                    
-                                    <!-- Hidden gallery images for lightbox -->
-                                    <div class="hidden-gallery" data-gallery="zoo">
-                                        <img src="images/zoo1.jpg" alt="Residents meeting farm animals">
-                                        <img src="images/zoo2.jpg" alt="Petting gentle goats">
-                                        <img src="images/zoo3.jpg" alt="Feeding animals with staff help">
-                                        <img src="images/zoo4.jpg" alt="Children and residents together">
-                                        <img src="images/zoo5.jpg" alt="Close-up animal interactions">
-                                        <img src="images/zoo6.jpg" alt="Group photo with animals">
-                                    </div>
-                                </div>
-                            </div>
-                            
-                            <!-- St. Patrick's Day Event -->
-                            <div class="event-card">
-                                <div class="event-image-container">
-                                    <img src="images/holiday1.jpg" alt="St. Patrick's Day celebration with green decorations" loading="lazy" class="main-event-image">
-                                    <div class="event-overlay">
-                                        <button class="expand-gallery-btn" data-gallery="stpatricks" aria-label="View St. Patrick's Day gallery">
-                                            <i class="fas fa-images"></i>
-                                            <span>View Gallery</span>
-                                        </button>
-                                    </div>
-                                    <div class="event-badge">
-                                        <span>Holiday Celebration</span>
-                                    </div>
-                                </div>
-                                <div class="event-content">
-                                    <div class="event-meta">
-                                        <div class="event-date">
-                                            <i class="fas fa-calendar-alt"></i>
-                                            <span>March 18th, 2025</span>
-                                        </div>
-                                    </div>
-                                    <h3>St. Patrick's Day Party</h3>
-                                    <p>A festive celebration of Irish heritage featuring traditional music, Irish dancing, green decorations, and classic Irish refreshments, bringing the luck of the Irish to our community with lively entertainment and cultural activities.</p>
-                                    
-                                    <div class="event-highlights">
-                                        <div class="highlight-item">
-                                            <i class="fas fa-music"></i>
-                                            <span>Irish Music</span>
-                                        </div>
-                                        <div class="highlight-item">
-                                            <i class="fas fa-clover"></i>
-                                            <span>Festive Decorations</span>
-                                        </div>
-                                        <div class="highlight-item">
-                                            <i class="fas fa-glass-cheers"></i>
-                                            <span>Irish Refreshments</span>
-                                        </div>
-                                    </div>
-                                    
-                                    <!-- Hidden gallery images for lightbox -->
-                                    <div class="hidden-gallery" data-gallery="stpatricks">
-                                        <img src="images/holiday1.jpg" alt="St. Patrick's Day decorations setup">
-                                        <img src="images/holiday2.jpg" alt="Residents in green attire">
-                                        <img src="images/holiday3.jpg" alt="Irish music performance">
-                                        <img src="images/holiday4.jpg" alt="Shamrock crafts activity">
-                                        <img src="images/holiday5.jpg" alt="Irish refreshments table">
-                                        <img src="images/holiday6.jpg" alt="Group celebration photo">
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </section>
-        
-        <!-- Upcoming Events Section -->
-        <section class="upcoming-events-section" id="upcoming-events">
+        <!-- CMS:featured-events:start -->
+        <section class="featured-events-section" id="featured-events">
             <div class="container">
                 <div class="section-header">
-                    <h2>Calendar of Upcoming Events</h2>
-                    <p>Stay updated on all our scheduled activities and special events</p>
+                    <h2>Our Featured Events</h2>
+                    <p>Discover the special celebrations and memorable experiences we create for our community</p>
                 </div>
-                
-                <div class="calendar-container">
-                    <div class="calendar-nav">
-                        <h3 class="current-month">May 2025</h3>
-                        <div class="calendar-controls">
-                            <button class="calendar-nav-btn prev-month" aria-label="Previous month">
-                                <i class="fas fa-chevron-left"></i>
-                            </button>
-                            <button class="calendar-nav-btn next-month" aria-label="Next month">
-                                <i class="fas fa-chevron-right"></i>
-                            </button>
+
+                <div class="events-grid">
+
+                    <div class="event-card">
+                        <div class="event-image-container">
+                            <img src="images/cinco1.jpg" alt="Cinco de Mayo celebration with colorful decorations" loading="lazy" class="main-event-image">
+                                <div class="event-overlay">
+                                    <button class="expand-gallery-btn" data-gallery="cinco-de-mayo-celebration-1" aria-label="View Cinco de Mayo Celebration gallery">
+                                        <i class="fas fa-images"></i>
+                                        <span>View Gallery</span>
+                                    </button>
+                                </div>
+                            <div class="event-badge">
+                                <span>Special Event</span>
+                            </div>
+                        </div>
+                        <div class="event-content">
+                            <div class="event-meta">
+                                <div class="event-date">
+                                    <i class="fas fa-calendar-alt"></i>
+                                    <span>May 5th, 2025</span>
+                                </div>
+                            </div>
+                            <h3>Cinco de Mayo Celebration</h3>
+                            <p>A vibrant celebration of Mexican culture featuring authentic decorations, traditional music, delicious Mexican cuisine, and festive activities that brought joy and cultural enrichment to our community.</p>
+                                <div class="event-highlights">
+                                    <div class="highlight-item">
+                                        <i class="fas fa-music"></i>
+                                        <span>Live Mariachi Music</span>
+                                    </div>
+                                    <div class="highlight-item">
+                                        <i class="fas fa-utensils"></i>
+                                        <span>Authentic Mexican Food</span>
+                                    </div>
+                                    <div class="highlight-item">
+                                        <i class="fas fa-palette"></i>
+                                        <span>Arts &amp; Crafts</span>
+                                    </div>
+                                </div>
+
+                                <!-- Hidden gallery images for lightbox -->
+                                <div class="hidden-gallery" data-gallery="cinco-de-mayo-celebration-1">
+                                    <img src="images/cinco1.jpg" alt="Cinco de Mayo Celebration photo 1">
+                                    <img src="images/cinco2.jpg" alt="Cinco de Mayo Celebration photo 2">
+                                    <img src="images/cinco3.jpg" alt="Cinco de Mayo Celebration photo 3">
+                                    <img src="images/cinco4.jpg" alt="Cinco de Mayo Celebration photo 4">
+                                    <img src="images/cinco5.jpg" alt="Cinco de Mayo Celebration photo 5">
+                                    <img src="images/cinco6.jpg" alt="Cinco de Mayo Celebration photo 6">
+                                    <img src="images/cinco7.jpg" alt="Cinco de Mayo Celebration photo 7">
+                                    <img src="images/cinco8.jpg" alt="Cinco de Mayo Celebration photo 8">
+                                </div>
                         </div>
                     </div>
-                    
-                    <table class="calendar-table">
-                        <thead>
-                            <tr>
-                                <th>Sun</th>
-                                <th>Mon</th>
-                                <th>Tue</th>
-                                <th>Wed</th>
-                                <th>Thu</th>
-                                <th>Fri</th>
-                                <th>Sat</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td>1</td>
-                                <td>2</td>
-                                <td>3</td>
-                            </tr>
-                            <tr>
-                                <td>4</td>
-                                <td>5</td>
-                                <td>6</td>
-                                <td>7</td>
-                                <td>8</td>
-                                <td>9</td>
-                                <td>10</td>
-                            </tr>
-                            <tr>
-                                <td>11</td>
-                                <td>12</td>
-                                <td>13</td>
-                                <td>14</td>
-                                <td>15</td>
-                                <td>16</td>
-                                <td>17</td>
-                            </tr>
-                            <tr>
-                                <td>18</td>
-                                <td>19</td>
-                                <td>20</td>
-                                <td>21</td>
-                                <td>22</td>
-                                <td>23</td>
-                                <td>24</td>
-                            </tr>
-                            <tr>
-                                <td>25</td>
-                                <td>26</td>
-                                <td>27</td>
-                                <td>28</td>
-                                <td>29</td>
-                                <td>30</td>
-                                <td>31</td>
-                            </tr>
-                        </tbody>
-                    </table>
-                    
-                    <div class="calendar-legend">
-                        <div class="legend-item">
-                            <span class="legend-dot music-dot"></span>
-                            <span>Holiday Event</span>
+
+                    <div class="event-card">
+                        <div class="event-image-container">
+                            <img src="images/garden1.jpg" alt="Community garden planting event" loading="lazy" class="main-event-image">
+                                <div class="event-overlay">
+                                    <button class="expand-gallery-btn" data-gallery="spring-garden-planting-2" aria-label="View Spring Garden Planting gallery">
+                                        <i class="fas fa-images"></i>
+                                        <span>View Gallery</span>
+                                    </button>
+                                </div>
+                            <div class="event-badge">
+                                <span>Seasonal Event</span>
+                            </div>
                         </div>
-                        <div class="legend-item">
-                            <span class="legend-dot arts-dot"></span>
-                            <span>Arts & Crafts</span>
+                        <div class="event-content">
+                            <div class="event-meta">
+                                <div class="event-date">
+                                    <i class="fas fa-calendar-alt"></i>
+                                    <span>April 14th, 2025</span>
+                                </div>
+                            </div>
+                            <h3>Spring Garden Planting</h3>
+                            <p>Our annual spring garden planting event where residents work together to plant flowers, vegetables, and herbs in our accessible raised garden beds, connecting with nature and each other through therapeutic gardening activities.</p>
+                                <div class="event-highlights">
+                                    <div class="highlight-item">
+                                        <i class="fas fa-seedling"></i>
+                                        <span>Planting Seeds</span>
+                                    </div>
+                                    <div class="highlight-item">
+                                        <i class="fas fa-leaf"></i>
+                                        <span>Fresh Air Activity</span>
+                                    </div>
+                                    <div class="highlight-item">
+                                        <i class="fas fa-hands-helping"></i>
+                                        <span>Teamwork</span>
+                                    </div>
+                                </div>
+
+                                <!-- Hidden gallery images for lightbox -->
+                                <div class="hidden-gallery" data-gallery="spring-garden-planting-2">
+                                    <img src="images/garden1.jpg" alt="Spring Garden Planting photo 1">
+                                    <img src="images/garden2.jpg" alt="Spring Garden Planting photo 2">
+                                    <img src="images/garden3.jpg" alt="Spring Garden Planting photo 3">
+                                    <img src="images/garden4.jpg" alt="Spring Garden Planting photo 4">
+                                    <img src="images/garden5.jpg" alt="Spring Garden Planting photo 5">
+                                    <img src="images/garden6.jpg" alt="Spring Garden Planting photo 6">
+                                    <img src="images/garden7.jpg" alt="Spring Garden Planting photo 7">
+                                </div>
                         </div>
-                        <div class="legend-item">
-                            <span class="legend-dot garden-dot"></span>
-                            <span>Garden Club</span>
+                    </div>
+
+                    <div class="event-card">
+                        <div class="event-image-container">
+                            <img src="images/zoo1.jpg" alt="Petting zoo visit with friendly animals" loading="lazy" class="main-event-image">
+                                <div class="event-overlay">
+                                    <button class="expand-gallery-btn" data-gallery="mobile-petting-zoo-visit-3" aria-label="View Mobile Petting Zoo Visit gallery">
+                                        <i class="fas fa-images"></i>
+                                        <span>View Gallery</span>
+                                    </button>
+                                </div>
+                            <div class="event-badge">
+                                <span>Community Visit</span>
+                            </div>
+                        </div>
+                        <div class="event-content">
+                            <div class="event-meta">
+                                <div class="event-date">
+                                    <i class="fas fa-calendar-alt"></i>
+                                    <span>April 8th, 2025</span>
+                                </div>
+                            </div>
+                            <h3>Mobile Petting Zoo Visit</h3>
+                            <p>A delightful visit from our local mobile petting zoo, bringing gentle farm animals for residents to interact with, pet, and learn about, creating magical moments of joy and connection through animal therapy.</p>
+                                <div class="event-highlights">
+                                    <div class="highlight-item">
+                                        <i class="fas fa-paw"></i>
+                                        <span>Animal Interactions</span>
+                                    </div>
+                                    <div class="highlight-item">
+                                        <i class="fas fa-heart"></i>
+                                        <span>Therapeutic Benefits</span>
+                                    </div>
+                                    <div class="highlight-item">
+                                        <i class="fas fa-camera"></i>
+                                        <span>Photo Opportunities</span>
+                                    </div>
+                                </div>
+
+                                <!-- Hidden gallery images for lightbox -->
+                                <div class="hidden-gallery" data-gallery="mobile-petting-zoo-visit-3">
+                                    <img src="images/zoo1.jpg" alt="Mobile Petting Zoo Visit photo 1">
+                                    <img src="images/zoo2.jpg" alt="Mobile Petting Zoo Visit photo 2">
+                                    <img src="images/zoo3.jpg" alt="Mobile Petting Zoo Visit photo 3">
+                                    <img src="images/zoo4.jpg" alt="Mobile Petting Zoo Visit photo 4">
+                                    <img src="images/zoo5.jpg" alt="Mobile Petting Zoo Visit photo 5">
+                                    <img src="images/zoo6.jpg" alt="Mobile Petting Zoo Visit photo 6">
+                                </div>
+                        </div>
+                    </div>
+
+                    <div class="event-card">
+                        <div class="event-image-container">
+                            <img src="images/holiday1.jpg" alt="St. Patrick's Day celebration with green decorations" loading="lazy" class="main-event-image">
+                                <div class="event-overlay">
+                                    <button class="expand-gallery-btn" data-gallery="st-patrick-s-day-party-4" aria-label="View St. Patrick's Day Party gallery">
+                                        <i class="fas fa-images"></i>
+                                        <span>View Gallery</span>
+                                    </button>
+                                </div>
+                            <div class="event-badge">
+                                <span>Holiday Celebration</span>
+                            </div>
+                        </div>
+                        <div class="event-content">
+                            <div class="event-meta">
+                                <div class="event-date">
+                                    <i class="fas fa-calendar-alt"></i>
+                                    <span>March 18th, 2025</span>
+                                </div>
+                            </div>
+                            <h3>St. Patrick's Day Party</h3>
+                            <p>A festive celebration of Irish heritage featuring traditional music, Irish dancing, green decorations, and classic Irish refreshments, bringing the luck of the Irish to our community with lively entertainment and cultural activities.</p>
+                                <div class="event-highlights">
+                                    <div class="highlight-item">
+                                        <i class="fas fa-music"></i>
+                                        <span>Irish Music</span>
+                                    </div>
+                                    <div class="highlight-item">
+                                        <i class="fas fa-clover"></i>
+                                        <span>Festive Decorations</span>
+                                    </div>
+                                    <div class="highlight-item">
+                                        <i class="fas fa-glass-cheers"></i>
+                                        <span>Irish Refreshments</span>
+                                    </div>
+                                </div>
+
+                                <!-- Hidden gallery images for lightbox -->
+                                <div class="hidden-gallery" data-gallery="st-patrick-s-day-party-4">
+                                    <img src="images/holiday1.jpg" alt="St. Patrick's Day Party photo 1">
+                                    <img src="images/holiday2.jpg" alt="St. Patrick's Day Party photo 2">
+                                    <img src="images/holiday3.jpg" alt="St. Patrick's Day Party photo 3">
+                                    <img src="images/holiday4.jpg" alt="St. Patrick's Day Party photo 4">
+                                    <img src="images/holiday5.jpg" alt="St. Patrick's Day Party photo 5">
+                                    <img src="images/holiday6.jpg" alt="St. Patrick's Day Party photo 6">
+                                </div>
                         </div>
                     </div>
                 </div>
             </div>
         </section>
+        <!-- CMS:featured-events:end -->
         
+        <!-- Upcoming Events Calendar (edited in Pages CMS: content/upcoming-events.json) -->
+        <!-- CMS:calendar:start -->
+        <!-- CMS:calendar:end -->
+
+        <!-- Newsletter & Activity Calendar PDFs (edited in Pages CMS: content/documents.json) -->
+        <!-- CMS:newsletter:start -->
+        <!-- CMS:newsletter:end -->
+
         <!-- Get Involved Section -->
         <section class="getting-started" id="getting-started">
             <div class="section-background"></div>
@@ -633,25 +537,27 @@
                         <li><a href="contact.html">Contact Us</a></li>
                     </ul>
                 </div>
+                <!-- CMS:footer-contact:start -->
                 <div class="footer-contact">
                     <h3>Contact Us</h3>
                     <div class="contact-item">
-                        <i class="fas fa-map-marker-alt"></i> 
-                        <span>36 5th St. Fall River, MA 02721</span>
+                        <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
+                        <span>36 5th St, Fall River, MA 02721</span>
                     </div>
                     <div class="contact-item">
-                        <i class="fas fa-phone-alt"></i> 
+                        <i class="fas fa-phone-alt" aria-hidden="true"></i>
                         <a href="tel:5085671130">(508) 567-1130</a>
                     </div>
                     <div class="contact-item">
-                        <i class="fas fa-envelope"></i> 
+                        <i class="fas fa-envelope" aria-hidden="true"></i>
                         <a href="mailto:Adhc@livactiveadhc.com">Adhc@livactiveadhc.com</a>
                     </div>
                     <div class="contact-item">
-                        <i class="fas fa-clock"></i>
+                        <i class="fas fa-clock" aria-hidden="true"></i>
                         <span>Monday - Saturday: 7:00 AM - 4:00 PM</span>
                     </div>
                 </div>
+                <!-- CMS:footer-contact:end -->
             </div>
             <div class="footer-bottom">
                 <p>&copy; 2025 Liv Active Health Care Management, LLC. All Rights Reserved.</p>

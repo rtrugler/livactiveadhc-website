@@ -1,0 +1,30 @@
+{
+  "about_heading": "About Us",
+  "about_text": "**Liv Active Health Care Management** is a trusted Adult Day Care Center in Fall River, providing compassionate care and companionship for seniors and young adults requiring daytime assistance or supervision. Our community-based program is thoughtfully designed to support adults with psychiatric, physical, cognitive, or chronic health challenges.\n\nWe offer a warm, secure, and faith-based environment where your loved ones can spend their days in comfort and connection. Our holistic approach nurtures the mind, body, and spirit through enriching activities and heartfelt support.\n\nAt Liv Active, we prioritize kindness, dignity, and inclusion, welcoming individuals of all ages, genders, abilities, religions, and backgrounds.",
+  "about_image": "/images/flyer2.jpg",
+  "about_image_alt": "Senior resident with caring staff member at Liv Active",
+  "about_button_text": "Learn More About Us",
+  "about_button_link": "contact.html",
+  "facility_heading": "Our Facility",
+  "facility_intro": "Liv Active Health Care Management is designed to foster comfort, well-being, and a sense of community. From the moment you arrive, our facility reflects our mission to create a welcoming, supportive, and uplifting environment through thoughtful architectural and design features.",
+  "facility_features": [
+    {
+      "label": "Comfort",
+      "text": "Our professional rooms, quiet spaces, and office areas are fully carpeted to enhance comfort, reduce noise, and create a warm, inviting atmosphere. This design promotes relaxation and focus for both staff and participants."
+    },
+    {
+      "label": "Light",
+      "text": "Abundant natural light streams through spacious bay windows, creating a bright and welcoming environment throughout the facility."
+    },
+    {
+      "label": "Warmth",
+      "text": "A spacious fireplace adds charm and warmth, fostering a cozy, home-like atmosphere that ensures everyone feels comfortable and relaxed."
+    },
+    {
+      "label": "Happiness",
+      "text": "Professionally selected wall colors and a serene meditation garden create a peaceful, calming environment that enhances relaxation, promotes well-being, and uplifts the overall atmosphere."
+    }
+  ],
+  "facility_image": "/images/grandma1.jpg",
+  "facility_image_alt": "Our welcoming facility with a cozy interior space"
+}

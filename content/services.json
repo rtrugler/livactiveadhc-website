@@ -1,0 +1,126 @@
+{
+  "heading": "Our Services",
+  "intro": "Liv Active staff makes sure that each client's day is filled with new, comprehensive, fun and safe activities. Activities are designed to keep our clients active mentally and physically.",
+  "services": [
+    {
+      "anchor": "transportation",
+      "title": "Transportation Services",
+      "icon": "shuttle-van",
+      "description": "Our reliable transportation service provides daily pick-up and drop-off with a fleet of well-equipped, accessible vehicles designed to accommodate wheelchairs, walkers, and other assistive devices.\n\nOur friendly, trained drivers offer attentive assistance, ensuring safe, comfortable, and stress-free travel to and from our facility. Punctual and dependable, this service supports regular attendance and promotes independence while prioritizing individual comfort and safety.",
+      "details": [
+        {
+          "icon": "wheelchair",
+          "text": "Accessibility"
+        },
+        {
+          "icon": "shield-alt",
+          "text": "Safety First"
+        },
+        {
+          "icon": "clock",
+          "text": "Punctual Service"
+        }
+      ],
+      "image": "/images/event4.jpg",
+      "image_alt": "Our accessible transportation van for seniors and adults with disabilities",
+      "link_url": "transportation.html",
+      "link_text": "Learn More About Transportation"
+    },
+    {
+      "anchor": "nutrition",
+      "title": "Nutritious Meals",
+      "icon": "utensils",
+      "description": "Guided by our registered dietitian, we serve a professionally prepared full breakfast, hot lunch, and afternoon snack daily. Meals are nutritious, balanced, and tailored to meet individual dietary needs and preferences, supporting overall health and wellness. Our focus on quality nutrition ensures participants enjoy delicious, health-conscious dining experiences.",
+      "details": [
+        {
+          "icon": "apple-alt",
+          "text": "Balanced Nutrition"
+        },
+        {
+          "icon": "user-md",
+          "text": "Dietitian Approved"
+        },
+        {
+          "icon": "utensils",
+          "text": "Three Daily Servings"
+        }
+      ],
+      "image": "/images/food1.jpg",
+      "image_alt": "Seniors enjoying nutritious meals in a social dining setting",
+      "link_url": "nutritional.html",
+      "link_text": "Learn More About Nutrition"
+    },
+    {
+      "anchor": "activities",
+      "title": "Recreational Activities",
+      "icon": "gamepad",
+      "description": "Our Activity Director curates a variety of engaging and imaginative programs designed to stimulate cognitive function, enhance memory, and promote gentle physical movement. From music and art to games and light exercise, each activity fosters a sense of purpose, community, and emotional fulfillment.\n\nTailored to individual interests and abilities, these sessions encourage creativity, social connection, and personal growth, ensuring every day is active, enriching, and joyful.",
+      "details": [
+        {
+          "icon": "brain",
+          "text": "Cognitive Stimulation"
+        },
+        {
+          "icon": "paint-brush",
+          "text": "Creative Expression"
+        },
+        {
+          "icon": "walking",
+          "text": "Physical Movement"
+        }
+      ],
+      "image": "/images/event10.jpg",
+      "image_alt": "Seniors participating in engaging recreational activities",
+      "link_url": "activities.html",
+      "link_text": "Learn More About Activities"
+    },
+    {
+      "anchor": "social-services",
+      "title": "Social Services",
+      "icon": "hands-helping",
+      "description": "Our certified social worker provides personalized support to help participants access essential services and resources. They assist with navigating government programs, securing financial or medical aid, and connecting to community services.\n\nAdditionally, they coordinate transportation to medical appointments or other essential destinations, ensuring needs are met with care, professionalism, and efficiency, enhancing independence and quality of life.",
+      "details": [
+        {
+          "icon": "clipboard-list",
+          "text": "Resource Navigation"
+        },
+        {
+          "icon": "hand-holding-heart",
+          "text": "Support Services"
+        },
+        {
+          "icon": "user-friends",
+          "text": "Family Coordination"
+        }
+      ],
+      "image": "/images/grandma3.jpg",
+      "image_alt": "Social worker helping a senior with paperwork and resources",
+      "link_url": "social-services.html",
+      "link_text": "Learn More About Social Services"
+    },
+    {
+      "anchor": "nursing-care",
+      "title": "Nursing Care",
+      "icon": "user-nurse",
+      "description": "Our comprehensive health services include evaluations, treatments, education, medication management, and ongoing monitoring to support overall wellness. Regular health assessments guide personalized care plans, while our skilled professionals provide appropriate treatments and educate individuals about their conditions.\n\nMedication management ensures prescriptions are taken correctly and on schedule, reducing risks and improving effectiveness. Continuous monitoring allows for timely adjustments and early detection of issues, fostering independence, safety, and peace of mind.",
+      "details": [
+        {
+          "icon": "heartbeat",
+          "text": "Health Monitoring"
+        },
+        {
+          "icon": "pills",
+          "text": "Medication Management"
+        },
+        {
+          "icon": "stethoscope",
+          "text": "Professional Care"
+        }
+      ],
+      "image": "/images/background2.png",
+      "image_alt": "Professional nurse providing care to seniors",
+      "link_url": "nursing-care.html",
+      "link_text": "Learn More About Nursing Care"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+# Netlify build settings for livactiveadhc.com
+# The content build fills the editable sections of the pages from /content
+# (edited by staff through Pages CMS). If it fails, Netlify keeps the
+# current live site.
+[build]
+  publish = "."
+  command = "node scripts/build-content.js"

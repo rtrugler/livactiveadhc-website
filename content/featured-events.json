@@ -1,0 +1,127 @@
+{
+  "events": [
+    {
+      "title": "Cinco de Mayo Celebration",
+      "date": "2025-05-05",
+      "badge": "Special Event",
+      "cover_image": "/images/cinco1.jpg",
+      "cover_alt": "Cinco de Mayo celebration with colorful decorations",
+      "description": "A vibrant celebration of Mexican culture featuring authentic decorations, traditional music, delicious Mexican cuisine, and festive activities that brought joy and cultural enrichment to our community.",
+      "highlights": [
+        {
+          "icon": "music",
+          "text": "Live Mariachi Music"
+        },
+        {
+          "icon": "utensils",
+          "text": "Authentic Mexican Food"
+        },
+        {
+          "icon": "palette",
+          "text": "Arts & Crafts"
+        }
+      ],
+      "photos": [
+        "/images/cinco1.jpg",
+        "/images/cinco2.jpg",
+        "/images/cinco3.jpg",
+        "/images/cinco4.jpg",
+        "/images/cinco5.jpg",
+        "/images/cinco6.jpg",
+        "/images/cinco7.jpg",
+        "/images/cinco8.jpg"
+      ]
+    },
+    {
+      "title": "Spring Garden Planting",
+      "date": "2025-04-14",
+      "badge": "Seasonal Event",
+      "cover_image": "/images/garden1.jpg",
+      "cover_alt": "Community garden planting event",
+      "description": "Our annual spring garden planting event where residents work together to plant flowers, vegetables, and herbs in our accessible raised garden beds, connecting with nature and each other through therapeutic gardening activities.",
+      "highlights": [
+        {
+          "icon": "seedling",
+          "text": "Planting Seeds"
+        },
+        {
+          "icon": "leaf",
+          "text": "Fresh Air Activity"
+        },
+        {
+          "icon": "hands-helping",
+          "text": "Teamwork"
+        }
+      ],
+      "photos": [
+        "/images/garden1.jpg",
+        "/images/garden2.jpg",
+        "/images/garden3.jpg",
+        "/images/garden4.jpg",
+        "/images/garden5.jpg",
+        "/images/garden6.jpg",
+        "/images/garden7.jpg"
+      ]
+    },
+    {
+      "title": "Mobile Petting Zoo Visit",
+      "date": "2025-04-08",
+      "badge": "Community Visit",
+      "cover_image": "/images/zoo1.jpg",
+      "cover_alt": "Petting zoo visit with friendly animals",
+      "description": "A delightful visit from our local mobile petting zoo, bringing gentle farm animals for residents to interact with, pet, and learn about, creating magical moments of joy and connection through animal therapy.",
+      "highlights": [
+        {
+          "icon": "paw",
+          "text": "Animal Interactions"
+        },
+        {
+          "icon": "heart",
+          "text": "Therapeutic Benefits"
+        },
+        {
+          "icon": "camera",
+          "text": "Photo Opportunities"
+        }
+      ],
+      "photos": [
+        "/images/zoo1.jpg",
+        "/images/zoo2.jpg",
+        "/images/zoo3.jpg",
+        "/images/zoo4.jpg",
+        "/images/zoo5.jpg",
+        "/images/zoo6.jpg"
+      ]
+    },
+    {
+      "title": "St. Patrick's Day Party",
+      "date": "2025-03-18",
+      "badge": "Holiday Celebration",
+      "cover_image": "/images/holiday1.jpg",
+      "cover_alt": "St. Patrick's Day celebration with green decorations",
+      "description": "A festive celebration of Irish heritage featuring traditional music, Irish dancing, green decorations, and classic Irish refreshments, bringing the luck of the Irish to our community with lively entertainment and cultural activities.",
+      "highlights": [
+        {
+          "icon": "music",
+          "text": "Irish Music"
+        },
+        {
+          "icon": "clover",
+          "text": "Festive Decorations"
+        },
+        {
+          "icon": "glass-cheers",
+          "text": "Irish Refreshments"
+        }
+      ],
+      "photos": [
+        "/images/holiday1.jpg",
+        "/images/holiday2.jpg",
+        "/images/holiday3.jpg",
+        "/images/holiday4.jpg",
+        "/images/holiday5.jpg",
+        "/images/holiday6.jpg"
+      ]
+    }
+  ]
+}
