@@ -6,5 +6,9 @@
   "state": "MA",
   "zip": "02721",
   "hours": "Monday - Friday 8:00 AM - 4:00 PM",
-  "hours_closed": "Saturday & Sunday: Closed"
+  "hours_closed": "Saturday & Sunday: Closed",
+  "referral_contact_name": "Yvette M Morse",
+  "referral_phone": "5085671130",
+  "referral_fax": "508-445-8333",
+  "referral_email": "ymorse@livactiveadhc.com"
 }
