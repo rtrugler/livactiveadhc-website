@@ -5,12 +5,6 @@
   "city": "Fall River",
   "state": "MA",
   "zip": "02721",
-  "hours": "Monday - Saturday: 7:00 AM - 4:00 PM",
-  "hours_closed": "Sunday: Closed",
-  "referral_intro": "",
-  "referral_contact_name": "",
-  "referral_phone": "",
-  "referral_fax": "",
-  "referral_email": "",
-  "referral_steps": []
+  "hours": "Monday - Friday 8:00 AM - 4:00 PM",
+  "hours_closed": "Saturday & Sunday: Closed"
 }
