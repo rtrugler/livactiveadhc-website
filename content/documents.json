@@ -1,10 +1,4 @@
 {
-  "newsletter_pdf": "",
-  "newsletter_label": "",
-  "activity_calendar_pdf": "",
-  "activity_calendar_label": "",
-  "participant_application": "",
-  "employment_application": "",
-  "volunteer_application": "",
+  "newsletter_pdf": "/documents/www-vertex42-com.pdf",
   "return_instructions": "Please return completed applications in person or by mail to our center. To protect your privacy, please don't email completed participant applications."
 }
