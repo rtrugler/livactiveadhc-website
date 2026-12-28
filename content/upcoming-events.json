@@ -1,13 +1,1 @@
-{
-  "events": [
-    {
-      "title": "Bowling",
-      "date": "2026-12-31",
-      "start_time": "7:00pm",
-      "category": "health",
-      "location": "Bowling Place",
-      "description": "Come join our weekly bowling at !!!",
-      "repeat": "biweekly"
-    }
-  ]
-}
+{}
