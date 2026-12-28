@@ -1,3 +1,10 @@
 {
-  "announcements": []
+  "announcements": [
+    {
+      "title": "Merry Christmas!",
+      "message": "Hope everyone has a wonderful day!",
+      "link_text": "Read the flyer!",
+      "show": true
+    }
+  ]
 }
